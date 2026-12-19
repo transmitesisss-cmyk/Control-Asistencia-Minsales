@@ -1,4 +1,4 @@
-const CACHE_NAME = 'control-asistencia-minsales-v1';
+const CACHE_NAME = 'control-asistencia-minsales-xmas-v2';
 const APP_SHELL = [
   './',
   './index.html',

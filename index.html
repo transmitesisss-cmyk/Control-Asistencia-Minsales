@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4f46e5"><meta name="description" content="Control de asistencia Minsales con horarios, reportes y verificación GPS."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14532d"><meta name="description" content="Control de asistencia Minsales con horarios, reportes y verificación GPS."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Control de Asistencia Minsales</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -147,6 +147,32 @@ button:disabled{cursor:not-allowed;opacity:.58}
 @keyframes sunPulse{0%,100%{scale:1;filter:brightness(1)}50%{scale:1.12;filter:brightness(1.2)}}
 @keyframes starsTwinkle{from{opacity:.35}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.celestial,.celestial:before,.celestial:after{animation:none!important}}
+
+/* ===== Edición navideña: diciembre ===== */
+:root{--brand:#166534;--brand2:#15803d;--ink:#172033;--page:#f4f7f3}
+body{background:radial-gradient(ellipse at 8% 0%,#dcfce7 0,transparent 34%),radial-gradient(ellipse at 96% 16%,#fee2e2 0,transparent 30%),linear-gradient(180deg,#f8fafc 0%,#f1f7f1 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.32;background-image:radial-gradient(2px 2px at 18px 32px,#fff 98%,transparent),radial-gradient(2px 2px at 78px 112px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 138px 62px,#fff 98%,transparent),radial-gradient(2px 2px at 198px 152px,#fff 98%,transparent);background-size:240px 190px;animation:xmasSnow 16s linear infinite}
+@keyframes xmasSnow{from{background-position:0 -190px}to{background-position:0 380px}}
+header{border-bottom-color:#bbd7c2!important;background:rgba(255,255,255,.96)!important;position:sticky}
+header:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#b91c1c 0 16%,#15803d 16% 32%,#d4a72c 32% 48%,#b91c1c 48% 64%,#15803d 64% 80%,#d4a72c 80%);box-shadow:0 2px 8px #16653422}
+header>div:first-child{padding-top:15px!important}
+header nav button{border:1px solid #e2e8f0}
+header nav button.bg-indigo-600,#tabAttendance.bg-indigo-600{background:linear-gradient(135deg,#166534,#15803d)!important;border-color:#166534!important;box-shadow:0 5px 14px #16653428}
+#pwaInstall,#pwaInstallHeader,#loginBtn{background:linear-gradient(135deg,#166534,#15803d)!important}
+#logout{background:#fef2f2!important;color:#991b1b!important}
+.card{border-color:#dce9df;box-shadow:0 6px 22px #14532d0b,0 1px 3px #7f1d1d08}
+#login{background:radial-gradient(circle at 18% 18%,#bbf7d0 0,transparent 35%),radial-gradient(circle at 82% 78%,#fecaca 0,transparent 32%),linear-gradient(145deg,#f0fdf4,#fff7ed)!important}
+#login .card{border-color:#d8e9dc;box-shadow:0 24px 70px #14532d20}
+#login .card>div:first-child{background:linear-gradient(145deg,#166534,#15803d)!important;position:relative}
+#login .card>div:first-child:after{content:"✦";position:absolute;right:-8px;top:-8px;color:#facc15;font-size:18px}
+#attendanceView>.card:first-child{background:linear-gradient(145deg,#fff 0%,#f7fff8 100%)}
+#minsalInfo,#minsalEmployeeChooser{background:#f0fdf4!important;border-color:#bbf7d0!important;color:#166534!important}
+#monthlyScheduleTable th{background:#f0fdf4!important}
+#monthlyScheduleTable tbody tr:hover{background:#fff7f7}
+#toast{border:1px solid #d1fae5}
+.xmas-greeting{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;border:1px solid #bbd7c2;border-radius:16px;padding:10px 14px;background:linear-gradient(100deg,#f0fdf4,#fff,#fef2f2);color:#14532d;font-size:12px;font-weight:800;box-shadow:0 4px 14px #1665340c}
+.xmas-greeting .lights{letter-spacing:5px;color:#b91c1c;text-shadow:0 0 8px #facc15}
+@media(prefers-reduced-motion:reduce){body:after{animation:none}}
 </style></head>
 <body class="min-h-screen bg-slate-50 text-slate-800">
 <section id="login" class="fixed inset-0 z-50 grid place-items-center bg-slate-100 p-5"><div class="card w-full max-w-sm p-7">
@@ -156,6 +182,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
 <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur"><div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3"><div class="min-w-0"><div class="flex items-center gap-2"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-indigo-600 font-bold text-white">M</span><div class="min-w-0"><h1 class="truncate font-extrabold">Control de Asistencia</h1><p id="roleLabel" class="text-xs text-slate-500">Conectando...</p></div><span id="sync" class="rounded-full bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700">Conectando</span></div></div><div class="flex shrink-0 items-center gap-2"><button id="pwaInstallHeader" type="button" class="rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white">↓ Instalar app</button><button id="logout" class="rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold">Salir</button></div></div>
 <nav id="mainNav" class="mx-auto grid max-w-5xl grid-cols-4 gap-2 px-4 pb-3"><button id="tabAttendance" class="rounded-xl bg-indigo-600 py-2.5 text-sm font-bold text-white">Asistencia</button><button id="tabSchedules" class="hidden rounded-xl bg-slate-100 py-2.5 text-sm font-bold text-slate-600">Horarios</button><button id="tabReport" class="rounded-xl bg-slate-100 py-2.5 text-sm font-bold text-slate-600">Reportes</button><button id="tabGps" class="hidden rounded-xl bg-slate-100 py-2.5 text-sm font-bold text-slate-600">Ubicación GPS</button></nav></header>
 <main class="mx-auto max-w-5xl space-y-4 px-4 py-5 pb-20">
+<div class="xmas-greeting"><span class="lights">● ✦ ● ✦ ●</span><span>🎄 ¡Felices fiestas! Control de Asistencia</span><span class="lights">✦ ● ✦ ● ✦</span></div>
 <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><b>Importante:</b> Con horario asignado: se permite marcar desde 60 minutos antes hasta 30 minutos después de la entrada. Sin horario asignado: se permite marcar de 5:00 a. m. a 6:30 p. m. Si intentas marcar antes o después, verás un aviso con la hora permitida o la indicación de contactar a la jefa. Los días libres no permiten marcación.</div>
 <section id="attendanceView" class="space-y-4"><div class="card space-y-3 p-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><p class="text-xs font-bold uppercase tracking-wider text-slate-500" id="periodCaption">Semana actual</p><h2 id="periodTitle" class="text-lg font-extrabold">—</h2></div><div id="adminPeriodControls" class="hidden flex-wrap gap-2"><select id="viewMode" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="week">Semanal</option><option value="month">Mensual</option></select><button id="prevPeriod" class="rounded-xl bg-slate-100 px-3 py-2 font-bold">‹</button><button id="nextPeriod" class="rounded-xl bg-slate-100 px-3 py-2 font-bold">›</button><button id="todayPeriod" class="rounded-xl bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700">Hoy</button></div></div><div id="minsalInfo" class="rounded-xl bg-indigo-50 p-3 text-sm text-indigo-800">Vista semanal. Solo puedes registrar la fecha de hoy.</div>
 <div id="attendanceReminderPanel" class="hidden mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-white/80 p-3">
