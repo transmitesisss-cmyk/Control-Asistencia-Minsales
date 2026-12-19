@@ -173,7 +173,89 @@ header nav button.bg-indigo-600,#tabAttendance.bg-indigo-600{background:linear-g
 .xmas-greeting{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;border:1px solid #bbd7c2;border-radius:16px;padding:10px 14px;background:linear-gradient(100deg,#f0fdf4,#fff,#fef2f2);color:#14532d;font-size:12px;font-weight:800;box-shadow:0 4px 14px #1665340c}
 .xmas-greeting .lights{letter-spacing:5px;color:#b91c1c;text-shadow:0 0 8px #facc15}
 @media(prefers-reduced-motion:reduce){body:after{animation:none}}
-</style></head>
+</style>
+<style id="xmas-animations-2026">
+/* Decoración navideña animada: capa visual, no bloquea controles */
+#xmasLights{
+  position:fixed;left:0;right:0;top:0;height:22px;z-index:60;
+  pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;
+  padding:0 5%;opacity:.95
+}
+#xmasLights i{
+  display:block;width:8px;height:11px;border-radius:50% 50% 45% 45%;
+  background:#ef4444;box-shadow:0 0 8px currentColor;
+  animation:xmasBlink 1.8s ease-in-out infinite alternate;
+}
+#xmasLights i:nth-child(3n){background:#22c55e;animation-delay:.45s}
+#xmasLights i:nth-child(3n + 1){background:#facc15;animation-delay:.9s}
+#xmasLights i:nth-child(4n){animation-duration:1.2s}
+#xmasSnowfall{
+  position:fixed;inset:0;z-index:19;overflow:hidden;pointer-events:none;
+}
+#xmasSnowfall span{
+  position:absolute;top:-35px;left:var(--x);font-size:var(--size);
+  color:#fff;text-shadow:0 1px 5px #94a3b8aa;opacity:var(--opacity);
+  animation:xmasFall var(--duration) linear var(--delay) infinite;
+  will-change:transform;
+}
+#xmasSnowfall span:nth-child(3n){color:#e0f2fe}
+#xmasSnowfall span:nth-child(5n){filter:drop-shadow(0 0 4px #fff)}
+.xmas-side-sparkle{
+  position:fixed;z-index:18;pointer-events:none;font-size:17px;
+  color:#d4a72c;text-shadow:0 0 10px #facc15;
+  animation:xmasSparkle 2.4s ease-in-out infinite;
+}
+.xmas-side-sparkle.left{left:12px;top:36%;animation-delay:.6s}
+.xmas-side-sparkle.right{right:12px;top:62%;animation-delay:1.2s}
+@keyframes xmasFall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0deg)}
+  50%{transform:translate3d(32px,52vh,0) rotate(180deg)}
+  100%{transform:translate3d(-18px,110vh,0) rotate(360deg)}
+}
+@keyframes xmasBlink{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+@keyframes xmasSparkle{0%,100%{opacity:.25;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+@media(max-width:640px){
+  #xmasLights{height:16px;padding:0 2%}
+  #xmasLights i{width:6px;height:8px}
+  #xmasSnowfall span{font-size:calc(var(--size) * .8)}
+  .xmas-side-sparkle{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  #xmasLights i,.xmas-side-sparkle,#xmasSnowfall span{animation:none!important}
+  #xmasSnowfall{display:none}
+}
+</style>
+
+</head>
+
+<div id="xmasLights" aria-hidden="true"></div>
+<div id="xmasSnowfall" aria-hidden="true"></div>
+<div class="xmas-side-sparkle left" aria-hidden="true">✦</div>
+<div class="xmas-side-sparkle right" aria-hidden="true">✧</div>
+<script id="xmas-animations-script">
+(()=>{
+  const lights=document.getElementById('xmasLights');
+  const snow=document.getElementById('xmasSnowfall');
+  if(!lights||!snow||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<30;i++){
+    const bulb=document.createElement('i');
+    bulb.style.animationDelay=(Math.random()*1.8).toFixed(2)+'s';
+    lights.appendChild(bulb);
+  }
+  const flakes=['❄','❅','❆','•'];
+  for(let i=0;i<25;i++){
+    const flake=document.createElement('span');
+    flake.textContent=flakes[i%flakes.length];
+    flake.style.setProperty('--x',(Math.random()*100)+'vw');
+    flake.style.setProperty('--size',(8+Math.random()*13)+'px');
+    flake.style.setProperty('--duration',(11+Math.random()*17)+'s');
+    flake.style.setProperty('--delay',(-Math.random()*26)+'s');
+    flake.style.setProperty('--opacity',(0.28+Math.random()*0.55).toFixed(2));
+    snow.appendChild(flake);
+  }
+})();
+</script>
+
 <body class="min-h-screen bg-slate-50 text-slate-800">
 <section id="login" class="fixed inset-0 z-50 grid place-items-center bg-slate-100 p-5"><div class="card w-full max-w-sm p-7">
 <div class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-indigo-600 text-2xl font-extrabold text-white">M</div><h1 class="text-center text-xl font-extrabold">Control de Asistencia</h1><p class="mt-1 text-center text-sm text-slate-500">Minsales · Acceso autorizado</p>
