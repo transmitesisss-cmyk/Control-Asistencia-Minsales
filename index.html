@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14532d"><meta name="description" content="Control de asistencia Minsales con horarios, reportes y verificación GPS."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1c32"><meta name="description" content="Control de asistencia Minsales con horarios, reportes y verificación GPS."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Control de Asistencia Minsales</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -333,6 +333,108 @@ input:focus,select:focus,textarea:focus{background:#fff!important;border-color:#
 @keyframes glassEnter{0%{opacity:0;transform:translateY(28px) scale(.92);filter:blur(7px)}75%{opacity:1;transform:translateY(-2px) scale(1.012);filter:blur(0)}100%{opacity:1;transform:none}}
 @media(max-width:640px){main{padding-left:12px!important;padding-right:12px!important}main>.card,.card{border-radius:21px!important}#mainNav{gap:5px!important}#mainNav button{font-size:11px!important;padding-left:4px!important;padding-right:4px!important}#statusModal,#employeeModal,#editModal,#whatsAppNoticeModal,#scheduleModal{padding:12px!important}#statusModal>div,#employeeModal>div,#editModal>div,#whatsAppNoticeModal>div,#scheduleModal>div{border-radius:24px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style id="liquid-glass-redesign">
+:root{
+ --lg-blue:#1591ea;--lg-blue2:#55b8ff;--lg-ink:#eaf5ff;
+ --lg-line:rgba(255,255,255,.22);--lg-panel:rgba(255,255,255,.105);
+ --lg-shadow:0 18px 55px rgba(0,18,45,.24);
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{
+ color:var(--lg-ink)!important;
+ background:
+ radial-gradient(ellipse at 12% 4%,rgba(21,145,234,.34),transparent 34%),
+ radial-gradient(ellipse at 90% 18%,rgba(75,125,255,.22),transparent 32%),
+ radial-gradient(ellipse at 52% 100%,rgba(21,145,234,.14),transparent 38%),
+ linear-gradient(145deg,#071426 0%,#0a1c32 48%,#07111f 100%)!important;
+ background-attachment:fixed!important;
+}
+body:after{opacity:.10!important;z-index:0!important}
+header{
+ position:sticky!important;top:0;z-index:40;
+ background:rgba(8,25,44,.68)!important;
+ border-bottom:1px solid rgba(255,255,255,.15)!important;
+ box-shadow:0 12px 35px rgba(0,0,0,.18)!important;
+ backdrop-filter:blur(26px) saturate(170%)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(170%)!important;
+}
+header:before{height:2px!important;background:linear-gradient(90deg,transparent,#1591ea,#a6ddff,#1591ea,transparent)!important;box-shadow:0 0 18px #1591ea88!important}
+header,header *{color:#edf7ff}
+header nav{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);border-radius:18px}
+header nav button{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.11)!important;color:#d9edff!important;border-radius:13px!important}
+header nav button.bg-indigo-600,header nav button[class*="bg-green"],header nav button[class*="bg-emerald"],#tabAttendance.bg-indigo-600{
+ background:linear-gradient(135deg,rgba(21,145,234,.95),rgba(48,105,205,.88))!important;
+ color:white!important;border-color:rgba(164,220,255,.45)!important;
+ box-shadow:0 7px 22px rgba(21,145,234,.28),inset 0 1px rgba(255,255,255,.28)!important;
+}
+main{position:relative;z-index:1}
+.card,#minsalEmployeeChooser,
+#attendanceView>.card:first-child,
+#scheduleManagerView .card,#reportView .card,#gpsView .card{
+ background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.065))!important;
+ border:1px solid var(--lg-line)!important;
+ border-radius:24px!important;
+ color:#eaf5ff!important;
+ box-shadow:var(--lg-shadow),inset 0 1px rgba(255,255,255,.16)!important;
+ backdrop-filter:blur(24px) saturate(155%)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(155%)!important;
+}
+.card:hover{border-color:rgba(125,204,255,.42)!important;box-shadow:0 22px 60px rgba(0,12,32,.32),inset 0 1px rgba(255,255,255,.2)!important}
+.card h1,.card h2,.card h3,.card h4{color:#f4faff!important}
+.card p,.card label,.card span:not(.daycell span){ }
+.text-slate-500,.text-slate-600,.text-gray-500,.text-gray-600{color:#a9c2d8!important}
+.text-slate-700,.text-slate-800,.text-gray-700,.text-gray-800,.text-gray-900{color:#e5f2ff!important}
+.bg-white,.bg-slate-50,.bg-gray-50,.bg-gray-100{background:rgba(255,255,255,.075)!important}
+.border-slate-200,.border-gray-200,.border-gray-300{border-color:rgba(255,255,255,.16)!important}
+input,select,textarea{
+ color:#f2f8ff!important;background:rgba(4,20,38,.48)!important;
+ border:1px solid rgba(177,218,255,.25)!important;border-radius:14px!important;
+ box-shadow:inset 0 1px 4px rgba(0,0,0,.16)!important;
+}
+input::placeholder,textarea::placeholder{color:#91abc1!important}
+select option{background:#10253b;color:#eff8ff}
+input:focus,select:focus,textarea:focus{border-color:#55b8ff!important;box-shadow:0 0 0 4px rgba(21,145,234,.18)!important}
+button{
+ border-radius:14px!important;
+ transition:transform .2s ease,filter .2s ease,box-shadow .2s ease!important;
+}
+button:not(:disabled):hover{filter:brightness(1.12);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #7bcaff!important;outline-offset:3px}
+#login{
+ background:radial-gradient(circle at 20% 15%,rgba(21,145,234,.34),transparent 36%),radial-gradient(circle at 80% 85%,rgba(72,113,255,.25),transparent 34%),linear-gradient(145deg,#071426,#0d2742)!important;
+}
+#login .card{
+ background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important;
+ box-shadow:0 30px 90px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.2)!important;
+ backdrop-filter:blur(30px) saturate(170%)!important;
+}
+#login .card>div:first-child{box-shadow:0 10px 28px rgba(21,145,234,.35)!important}
+#login h1,#login h2,#login p,#login label{color:#eff8ff!important}
+#employeeList>.card{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.075))!important}
+#employeeList .daycell{border:1px solid rgba(255,255,255,.18)!important;background:rgba(255,255,255,.09)!important;color:#eaf5ff!important;box-shadow:inset 0 1px rgba(255,255,255,.12)!important}
+#employeeList .daycell[class*="emerald"]{background:rgba(16,185,129,.23)!important;border-color:rgba(110,231,183,.55)!important}
+#employeeList .daycell[class*="rose"]{background:rgba(244,63,94,.22)!important;border-color:rgba(253,164,175,.5)!important}
+#employeeList .daycell[class*="blue"]{background:rgba(21,145,234,.24)!important;border-color:rgba(125,211,252,.5)!important}
+.time-stamp{color:#b8d0e5!important}
+#monthlyScheduleTable th{background:rgba(13,38,62,.96)!important;color:#e8f5ff!important}
+#monthlyScheduleTable td{color:#e0efff!important;border-color:rgba(255,255,255,.1)!important}
+#monthlyScheduleTable tbody tr:hover{background:rgba(21,145,234,.12)!important}
+#statusModal>div,#employeeModal>div,#editModal>div,#supervisorExitModal form{
+ background:rgba(10,30,50,.94)!important;border:1px solid rgba(255,255,255,.2)!important;
+ color:#eff8ff!important;backdrop-filter:blur(28px)!important;
+}
+#toast{background:rgba(8,27,47,.92)!important;color:#f2f9ff!important;border:1px solid rgba(255,255,255,.2)!important;backdrop-filter:blur(20px)!important}
+#sync{filter:drop-shadow(0 0 8px rgba(85,184,255,.35))}
+hr{border-color:rgba(255,255,255,.13)!important}
+@media(max-width:640px){
+ header nav{overflow-x:auto;scrollbar-width:none}
+ header nav::-webkit-scrollbar{display:none}
+ .card{border-radius:20px!important}
+}
+@media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
 </style>
 
 </head>
