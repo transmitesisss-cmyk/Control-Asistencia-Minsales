@@ -226,404 +226,6 @@ header nav button.bg-indigo-600,#tabAttendance.bg-indigo-600{background:linear-g
 }
 </style>
 
-
-<style id="redesign-liquid-glass-navidad-v2">
-:root{--lg-green:#087447;--lg-deep:#063b2b;--lg-red:#b91c1c;--lg-gold:#d9aa42;--lg-glass:rgba(255,255,255,.72);--lg-line:rgba(255,255,255,.88)}
-*{scrollbar-color:#a7cdb8 transparent}
-html{scroll-behavior:smooth}
-body{
- background:
- radial-gradient(ellipse at 8% 8%,rgba(16,185,129,.22),transparent 31%),
- radial-gradient(ellipse at 94% 12%,rgba(220,38,38,.15),transparent 28%),
- radial-gradient(ellipse at 52% 100%,rgba(234,179,8,.13),transparent 38%),
- linear-gradient(145deg,#eaf6ef 0%,#f5faf6 45%,#fff5f1 100%)!important;
- background-attachment:fixed!important;color:#12382a!important
-}
-body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 18px 25px,#fff 99%,transparent),radial-gradient(2px 2px at 75px 95px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 130px 45px,#fff 99%,transparent);background-size:170px 140px;animation:snowDrift 18s linear infinite}
-body:after{content:"✦";position:fixed;z-index:0;right:5vw;bottom:7vh;color:#d6a83e;font-size:30px;opacity:.55;pointer-events:none;text-shadow:0 0 24px #eabf55;animation:starFloat 4s ease-in-out infinite}
-#login,#app{position:relative;z-index:1}
-#login{background:transparent!important}
-#login>div{
- border:1px solid #ffffffed!important;border-radius:32px!important;
- background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(235,249,240,.74))!important;
- -webkit-backdrop-filter:blur(32px) saturate(180%)!important;backdrop-filter:blur(32px) saturate(180%)!important;
- box-shadow:0 28px 90px rgba(5,55,35,.2),inset 0 1px 0 #fff!important;
- animation:glassEnter .7s cubic-bezier(.16,1,.3,1) both!important;overflow:hidden;position:relative
-}
-#login>div:before{content:"";display:block;height:6px;margin:-28px -28px 24px;background:linear-gradient(90deg,#b91c1c,#eabf55,#087447,#eabf55,#b91c1c)}
-#login>div>div:first-child{background:linear-gradient(145deg,#087447,#06452f)!important;box-shadow:0 12px 26px #08744744,inset 0 1px 0 #ffffff66;border-radius:20px!important}
-#login h1{color:#06452f;letter-spacing:-.04em}
-#app{min-height:100vh}
-#app>header{
- background:rgba(255,255,255,.68)!important;border-bottom:1px solid #ffffffd9!important;
- -webkit-backdrop-filter:blur(28px) saturate(180%)!important;backdrop-filter:blur(28px) saturate(180%)!important;
- box-shadow:0 12px 38px rgba(6,59,43,.1)!important
-}
-#app>header:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b91c1c 0%,#eabf55 25%,#087447 50%,#eabf55 75%,#b91c1c 100%)}
-#app>header .bg-indigo-600{background:linear-gradient(145deg,#0b8a53,#06452f)!important;box-shadow:0 8px 20px #08744735,inset 0 1px 0 #ffffff70}
-#mainNav{padding-top:5px!important}
-#mainNav button{
- border:1px solid #ffffffd9!important;border-radius:15px!important;
- background:rgba(255,255,255,.62)!important;color:#315a47!important;
- -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
- box-shadow:0 5px 15px #063b2b0b!important;font-weight:750!important
-}
-#mainNav button.bg-indigo-600,#mainNav button.text-white{
- background:linear-gradient(135deg,#087447,#0b9b5d)!important;color:#fff!important;
- border-color:#ffffff9c!important;box-shadow:0 8px 20px #08744735,inset 0 1px 0 #ffffff66!important
-}
-main{position:relative;z-index:1}
-main>.xmas-greeting{
- display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
- margin-bottom:4px!important;padding:16px 18px!important;border-radius:23px!important;
- color:#075234!important;font-weight:850!important;letter-spacing:.01em;
- background:linear-gradient(105deg,rgba(220,252,231,.88),rgba(255,255,255,.86),rgba(254,226,226,.82))!important;
- border:1px solid #fff!important;box-shadow:0 13px 34px #063b2b13,inset 0 1px 0 #fff!important;
- -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
- position:relative;overflow:hidden
-}
-.xmas-greeting:after{content:"";position:absolute;top:-90%;left:-35%;height:280%;width:24%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffffc9,transparent);animation:glassShine 5s ease-in-out infinite}
-.xmas-greeting .lights{color:#b91c1c!important;text-shadow:0 0 10px #eabf55;animation:lightBlink 1.6s ease-in-out infinite alternate}
-main>.card,.card{
- background:var(--lg-glass)!important;border:1px solid var(--lg-line)!important;border-radius:25px!important;
- -webkit-backdrop-filter:blur(24px) saturate(170%)!important;backdrop-filter:blur(24px) saturate(170%)!important;
- box-shadow:0 15px 42px rgba(6,59,43,.09),inset 0 1px 0 #fff!important;
- transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s!important
-}
-main>.card:hover{transform:translateY(-2px);box-shadow:0 20px 48px rgba(6,59,43,.14),inset 0 1px 0 #fff!important}
-main>.card:first-of-type{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(226,250,235,.75))!important}
-main>.card:first-of-type h2{color:#06452f!important}
-#minsalInfo,#minsalEmployeeChooser{border:1px solid #fff!important;border-radius:20px!important;background:rgba(230,250,238,.75)!important;box-shadow:0 9px 24px #08744712!important}
-#employeeList>.card{background:rgba(255,255,255,.76)!important}
-.daycell{border:1px solid #ffffffc9!important;box-shadow:0 4px 12px #063b2b0d!important;transition:transform .22s,box-shadow .22s!important}
-.daycell:not(:disabled):hover{transform:translateY(-3px) scale(1.05)!important;box-shadow:0 10px 20px #08744730!important}
-button{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease!important}
-button:not(:disabled):hover{filter:brightness(1.04);transform:translateY(-2px)}
-button:not(:disabled):active{transform:scale(.96)}
-input,select,textarea{background:rgba(255,255,255,.83)!important;border:1px solid rgba(120,160,137,.34)!important;border-radius:14px!important;transition:all .2s!important}
-input:focus,select:focus,textarea:focus{background:#fff!important;border-color:#0b9b5d!important;box-shadow:0 0 0 4px #0b9b5d20!important;outline:none!important}
-#loginBtn,#confirmStatus,#retryGps,#saveEmployee,#saveEdit,#pwaInstall,#pwaInstallHeader{
- background:linear-gradient(135deg,#087447,#0b9b5d)!important;color:#fff!important;border:1px solid #ffffff88!important;
- box-shadow:0 9px 22px #0874472d,inset 0 1px 0 #ffffff66!important
-}
-#statusModal,#whatsAppNoticeModal,#employeeModal,#editModal,#scheduleImportModal,#scheduleModal,#supervisorExitModal{
- background:rgba(2,25,17,.64)!important;-webkit-backdrop-filter:blur(15px) saturate(140%)!important;backdrop-filter:blur(15px) saturate(140%)!important;
- animation:veilIn .22s ease-out both
-}
-#statusModal>div,#whatsAppNoticeModal>div,#employeeModal>div,#editModal>div,#scheduleImportModal>div,#scheduleModal>div,#supervisorExitModal form{
- background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(237,249,241,.91))!important;
- border:1px solid #ffffff!important;border-radius:29px!important;
- -webkit-backdrop-filter:blur(34px) saturate(190%)!important;backdrop-filter:blur(34px) saturate(190%)!important;
- box-shadow:0 35px 100px #00180f66,inset 0 1px 0 #fff!important;
- animation:glassEnter .42s cubic-bezier(.16,1,.3,1) both!important;overflow:hidden
-}
-#statusModal>div:before,#whatsAppNoticeModal>div:before,#employeeModal>div:before,#editModal>div:before,#scheduleModal>div:before{
- content:"";display:block;height:6px;margin:-20px -20px 17px;background:linear-gradient(90deg,#b91c1c,#eabf55,#087447,#eabf55,#b91c1c)
-}
-#statusTitle,#employeeModalTitle,#editModal h3,#whatsAppNoticeModal h3,#scheduleModal h3{color:#06452f!important;letter-spacing:-.025em}
-#statusOptions button,#editOptions button{border-radius:16px!important;border:1px solid #cfe5d6!important;box-shadow:0 5px 15px #063b2b0d!important}
-#statusOptions button:hover,#editOptions button:hover{transform:translateY(-3px) scale(1.025)!important;box-shadow:0 12px 23px #08744725!important}
-#toast{background:rgba(4,54,36,.92)!important;border:1px solid #ffffff80!important;border-radius:18px!important;box-shadow:0 16px 40px #00180f55!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-#scheduleImportModal>div>div:first-child{background:linear-gradient(120deg,#06452f,#0b8a53,#b91c1c)!important}
-@keyframes snowDrift{from{background-position:0 0,0 0,0 0}to{background-position:0 140px,0 140px,0 140px}}
-@keyframes starFloat{0%,100%{transform:translateY(0) rotate(0);opacity:.35}50%{transform:translateY(-15px) rotate(18deg);opacity:.9}}
-@keyframes glassShine{0%,62%{left:-40%;opacity:0}75%{opacity:1}100%{left:135%;opacity:0}}
-@keyframes lightBlink{from{opacity:.55}to{opacity:1}}
-@keyframes veilIn{from{opacity:0}to{opacity:1}}
-@keyframes glassEnter{0%{opacity:0;transform:translateY(28px) scale(.92);filter:blur(7px)}75%{opacity:1;transform:translateY(-2px) scale(1.012);filter:blur(0)}100%{opacity:1;transform:none}}
-@media(max-width:640px){main{padding-left:12px!important;padding-right:12px!important}main>.card,.card{border-radius:21px!important}#mainNav{gap:5px!important}#mainNav button{font-size:11px!important;padding-left:4px!important;padding-right:4px!important}#statusModal,#employeeModal,#editModal,#whatsAppNoticeModal,#scheduleModal{padding:12px!important}#statusModal>div,#employeeModal>div,#editModal>div,#whatsAppNoticeModal>div,#scheduleModal>div{border-radius:24px!important}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style>
-
-
-<style id="premium-loading-animation">
-#welcomeSplash{
- overflow:hidden;isolation:isolate;
- background:radial-gradient(ellipse at 50% 18%,rgba(21,128,75,.55),transparent 42%),radial-gradient(ellipse at 12% 88%,rgba(185,28,28,.32),transparent 35%),linear-gradient(145deg,#031b13 0%,#073d2b 48%,#041b14 100%)!important;
- opacity:1;transition:opacity .65s cubic-bezier(.4,0,.2,1)!important
-}
-#welcomeSplash:before{content:"";position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from 0deg,transparent,rgba(234,191,85,.08),transparent,rgba(16,185,129,.13),transparent);animation:loadingAurora 18s linear infinite}
-#welcomeSplash:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),radial-gradient(1px 1px at 80px 110px,#eabf55 99%,transparent),radial-gradient(2px 2px at 150px 60px,#fff 99%,transparent);background-size:190px 160px;animation:loadingSnow 12s linear infinite}
-.welcome-glass{
- position:relative;padding:34px 27px 28px;border-radius:34px;
- background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055))!important;
- border:1px solid rgba(255,255,255,.28);box-shadow:0 35px 100px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.4);
- -webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);
- animation:loadingCardIn .9s cubic-bezier(.16,1,.3,1) both
-}
-.welcome-glass:before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,#f5d477,transparent);box-shadow:0 0 18px #eabf55}
-.welcome-brandline{font-size:9px;letter-spacing:.2em;font-weight:900;color:#f5d477;margin-bottom:25px}
-.welcome-brandline span{padding:0 5px}
-.welcome-emblem{
- position:relative!important;color:#fff;
- background:linear-gradient(145deg,rgba(16,185,129,.32),rgba(255,255,255,.11))!important;
- border:1px solid rgba(255,255,255,.38)!important;
- box-shadow:0 0 0 9px rgba(255,255,255,.035),0 0 42px rgba(234,191,85,.23),inset 0 2px 12px rgba(255,255,255,.18)!important;
- animation:emblemFloat 3s ease-in-out infinite
-}
-.welcome-emblem:after{content:"";position:absolute;inset:-12px;border:1px solid rgba(234,191,85,.35);border-radius:36px;animation:emblemOrbit 5s linear infinite}
-.welcome-loader-track{height:6px;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.16);box-shadow:inset 0 2px 4px #00190f66}
-.welcome-loader-track span{display:block;width:38%;height:100%;border-radius:20px;background:linear-gradient(90deg,#d8a93d,#fff1ad,#0fc879);box-shadow:0 0 14px #eabf55;animation:loadingProgress 1.65s ease-in-out infinite}
-.welcome-loading-label{animation:loadingPulse 1.5s ease-in-out infinite}
-.welcome-loading-dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
-.welcome-loading-dots i{width:5px;height:5px;border-radius:50%;background:#e8c66d;animation:loadingDot 1s ease-in-out infinite}
-.welcome-loading-dots i:nth-child(2){animation-delay:.16s}.welcome-loading-dots i:nth-child(3){animation-delay:.32s}
-.welcome-orbit{position:absolute;inset:0;pointer-events:none;color:#f4d477}
-.welcome-orbit span{position:absolute;font-size:18px;opacity:.55;animation:orbitTwinkle 3s ease-in-out infinite}
-.welcome-orbit span:nth-child(1){top:15%;left:15%}.welcome-orbit span:nth-child(2){top:24%;right:13%;animation-delay:.7s}
-.welcome-orbit span:nth-child(3){bottom:17%;left:12%;animation-delay:1.3s}.welcome-orbit span:nth-child(4){bottom:13%;right:16%;animation-delay:1.9s}
-@keyframes loadingAurora{to{transform:rotate(360deg)}}
-@keyframes loadingSnow{to{background-position:0 160px,0 160px,0 160px}}
-@keyframes loadingCardIn{from{opacity:0;transform:translateY(35px) scale(.92);filter:blur(9px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes emblemFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
-@keyframes emblemOrbit{to{transform:rotate(360deg)}}
-@keyframes loadingProgress{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
-@keyframes loadingPulse{0%,100%{opacity:.6}50%{opacity:1}}
-@keyframes loadingDot{0%,80%,100%{transform:translateY(0);opacity:.45}40%{transform:translateY(-5px);opacity:1}}
-@keyframes orbitTwinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
-/* Estados de carga dentro de las secciones */
-#employeeList:has(.text-slate-500){min-height:110px}
-#employeeList>.card:has(.animate-pulse){background:rgba(255,255,255,.55)!important}
-@media(prefers-reduced-motion:reduce){#welcomeSplash:before,#welcomeSplash:after,.welcome-glass,.welcome-emblem,.welcome-emblem:after,.welcome-loader-track span,.welcome-loading-label,.welcome-loading-dots i,.welcome-orbit span{animation:none!important}}
-</style>
-
-
-<style id="professional-christmas-redesign">
-:root{--pro-forest:#0b4934;--pro-pine:#087447;--pro-red:#a9282d;--pro-gold:#c89a3c;--pro-ink:#18352a;--pro-muted:#64766d;--pro-glass:rgba(255,255,255,.82)}
-html{scroll-behavior:smooth}
-body{
- font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;color:var(--pro-ink)!important;
- background:
- radial-gradient(ellipse at 8% 0%,rgba(16,145,87,.12),transparent 32%),
- radial-gradient(ellipse at 96% 4%,rgba(185,40,45,.09),transparent 28%),
- linear-gradient(145deg,#edf5ef 0%,#f6f8f5 52%,#fbf6f0 100%)!important;
- background-attachment:fixed!important
-}
-body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;background-image:radial-gradient(1.5px 1.5px at 20px 20px,#fff 99%,transparent),radial-gradient(1px 1px at 80px 90px,#d5b76e 99%,transparent);background-size:145px 130px;animation:proSnow 20s linear infinite}
-#app,#login,#welcomeSplash{position:relative;z-index:1}
-#app>header{
- background:rgba(250,253,250,.88)!important;border-bottom:1px solid rgba(255,255,255,.95)!important;
- -webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important;
- box-shadow:0 8px 30px rgba(18,53,38,.08)!important;position:sticky
-}
-#app>header:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#a9282d,#d6b35d,#0b754a,#d6b35d,#a9282d)}
-#app>header>div{padding-top:17px!important;padding-bottom:12px!important}
-#app>header .rounded-xl.bg-indigo-600{background:linear-gradient(145deg,#0b754a,#07442f)!important;border:1px solid #ffffff80;box-shadow:0 6px 15px #0b754a2b}
-#app>header h1{font-size:15px!important;letter-spacing:-.035em;color:#123c2b}
-#roleLabel{color:#718278!important}
-#sync{border:1px solid #e8d8a9;background:#fff9e9!important;color:#86651f!important;border-radius:999px!important}
-#pwaInstallHeader{background:linear-gradient(135deg,#0b754a,#0b9860)!important;border:1px solid #ffffff80!important;box-shadow:0 5px 14px #0b754a25!important;border-radius:12px!important}
-#logout{background:#fff!important;color:#7c3033!important;border:1px solid #efd8d8!important;border-radius:12px!important}
-#mainNav{padding-top:2px!important;padding-bottom:12px!important;gap:7px!important}
-#mainNav button{
- border-radius:13px!important;padding-top:10px!important;padding-bottom:10px!important;
- border:1px solid #e4ebe5!important;background:#f3f7f3!important;color:#52675b!important;
- font-size:12px!important;font-weight:750!important;box-shadow:none!important
-}
-#mainNav #tabAttendance.bg-indigo-600,#mainNav button.bg-indigo-600{
- color:#fff!important;background:linear-gradient(135deg,#0b754a,#0a9860)!important;
- border-color:#0b754a!important;box-shadow:0 6px 15px #0b754a2b!important
-}
-main{max-width:1040px!important;padding-top:22px!important}
-.xmas-greeting{
- border:1px solid #e7eadc!important;border-radius:17px!important;
- background:linear-gradient(105deg,#edf8ef 0%,#fffdf7 55%,#fff1ef 100%)!important;
- color:#23543c!important;padding:12px 16px!important;font-size:12px!important;
- font-weight:800!important;letter-spacing:.015em;box-shadow:0 5px 18px #193e2a0a!important;
- -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
-}
-.xmas-greeting .lights{color:#b58b35!important;text-shadow:0 0 8px #e9d18b}
-main>.rounded-xl.border.border-amber-200{
- border:1px solid #e9d9aa!important;background:#fffaf0!important;color:#705a2b!important;
- border-radius:14px!important;padding:12px 15px!important;line-height:1.55!important;
- box-shadow:0 4px 14px #785b1608!important
-}
-.card{
- background:var(--pro-glass)!important;border:1px solid #e6ede7!important;
- border-radius:21px!important;box-shadow:0 8px 28px rgba(25,62,42,.055)!important;
- -webkit-backdrop-filter:blur(16px) saturate(130%)!important;backdrop-filter:blur(16px) saturate(130%)!important;
- transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important
-}
-.card:hover{border-color:#d5e5d8!important;box-shadow:0 12px 34px rgba(25,62,42,.09)!important}
-#attendanceView>.card:first-child{
- background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(240,248,241,.9))!important;
- border-color:#dfeae1!important
-}
-#periodCaption{color:#7b8a80!important;font-size:10px!important;letter-spacing:.13em!important}
-#periodTitle{color:#153f2d!important;font-size:21px!important;letter-spacing:-.04em!important}
-#adminPeriodControls select,#adminPeriodControls button{border-radius:11px!important;border-color:#e1e9e2!important}
-#minsalInfo,#minsalEmployeeChooser{
- background:#f0f8f2!important;border:1px solid #dcecdf!important;border-radius:15px!important;
- color:#28553c!important;box-shadow:none!important
-}
-#employeeList>.card{background:#fff!important;border-color:#e6ece7!important;border-radius:19px!important}
-#employeeList .daycell{
- border-radius:10px!important;border:1px solid #e8eee9!important;box-shadow:none!important;
- font-weight:800!important;min-height:38px;transition:transform .18s ease,box-shadow .18s ease!important
-}
-#employeeList .daycell:not(:disabled):hover{transform:translateY(-2px)!important;box-shadow:0 5px 12px #174e3020!important}
-#employeeList h3{color:#173f2d!important;letter-spacing:-.02em}
-#employeeList .text-slate-500{color:#78877e!important}
-#addEmployee{border:1px dashed #9fbea9!important;background:#f2f8f3!important;color:#17613e!important;border-radius:16px!important}
-section[id$="View"] h2,section[id$="View"] h3{letter-spacing:-.025em}
-#reportView>.card{background:#fff!important}
-#reportView>.card>.rounded-2xl{
- background:linear-gradient(115deg,#0b4934,#087447 65%,#a9282d)!important;
- border:1px solid #ffffff40!important;border-radius:18px!important;box-shadow:0 10px 22px #0b49342b!important
-}
-#reportView>.card>.rounded-2xl p{color:#e7f4eb!important}
-#scheduleManagerView>.card,#gpsView>.card{background:#fff!important}
-#scheduleManagerView h2,#gpsView h2,#reportView h2{color:#173f2d!important}
-button:not(:disabled){transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important}
-button:not(:disabled):hover{filter:brightness(1.025);transform:translateY(-1px)}
-button:not(:disabled):active{transform:scale(.98)}
-input,select,textarea{
- background:#fff!important;border:1px solid #dce6de!important;border-radius:12px!important;
- color:#1c3c2c!important;box-shadow:inset 0 1px 2px #123c2b06!important
-}
-input:focus,select:focus,textarea:focus{border-color:#299568!important;box-shadow:0 0 0 3px #2995681c!important;outline:none!important}
-#login>div{
- border:1px solid #e4ece5!important;border-radius:26px!important;background:rgba(255,255,255,.92)!important;
- box-shadow:0 25px 80px #153e2b20!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)
-}
-#login>div>div:first-child{background:linear-gradient(145deg,#0b754a,#06432e)!important;box-shadow:0 8px 18px #0b754a30!important}
-#login h1{color:#143f2d!important;letter-spacing:-.04em}
-#loginBtn,#confirmStatus,#saveEmployee,#saveEdit,#pwaInstall{
- background:linear-gradient(135deg,#0b754a,#0b9860)!important;border:1px solid #ffffff70!important;
- box-shadow:0 7px 17px #0b754a25!important;border-radius:13px!important
-}
-#statusModal,#whatsAppNoticeModal,#employeeModal,#editModal,#scheduleImportModal,#scheduleModal,#supervisorExitModal{
- background:rgba(6,26,17,.55)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important
-}
-#statusModal>div,#whatsAppNoticeModal>div,#employeeModal>div,#editModal>div,#scheduleImportModal>div,#scheduleModal>div,#supervisorExitModal form{
- border-radius:24px!important;border:1px solid #fff!important;background:linear-gradient(145deg,#fff,#f4f8f4)!important;
- box-shadow:0 28px 80px #001b1070!important;-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important
-}
-#statusModal>div:before,#employeeModal>div:before,#editModal>div:before,#whatsAppNoticeModal>div:before{
- content:"";display:block;height:4px;margin:-20px -20px 16px;background:linear-gradient(90deg,#a9282d,#d6b35d,#0b754a)
-}
-#statusTitle,#employeeModalTitle,#editModal h3{color:#12452f!important}
-#toast{border-radius:14px!important;background:#123e2c!important;box-shadow:0 12px 30px #001b1040!important}
-footer{color:#7a8a80}
-@keyframes proSnow{to{background-position:0 130px,0 130px}}
-@media(max-width:640px){
- main{padding:14px 11px 80px!important;gap:13px!important}
- .xmas-greeting{font-size:11px!important;gap:5px!important}
- #mainNav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
- #mainNav button{font-size:10px!important;padding-left:3px!important;padding-right:3px!important}
- #periodTitle{font-size:18px!important}
- .card{border-radius:18px!important}
- #employeeList>.card{padding:13px!important}
- #pwaInstallHeader{font-size:10px!important;padding:8px!important}
-}
-@media(prefers-reduced-motion:reduce){body:before{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-</style>
-
-
-<style id="entry-screens-repair">
-/* Restauración de pantallas de acceso y bienvenida */
-html,body{min-height:100%;margin:0}
-#login{
- position:fixed!important;inset:0!important;z-index:80!important;
- display:grid!important;place-items:center!important;
- width:100%!important;min-height:100dvh!important;height:100dvh!important;
- overflow-y:auto!important;overflow-x:hidden!important;
- padding:max(22px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))!important;
- background:
-  radial-gradient(ellipse at 15% 12%,rgba(14,126,75,.16),transparent 36%),
-  radial-gradient(ellipse at 90% 86%,rgba(174,39,45,.11),transparent 33%),
-  linear-gradient(145deg,#edf6ef,#f9faf7 55%,#fff7f1)!important;
-}
-#login>div{
- box-sizing:border-box!important;width:min(100%,410px)!important;max-width:410px!important;
- margin:auto!important;padding:clamp(23px,5vw,36px)!important;
- border-radius:27px!important;border:1px solid rgba(255,255,255,.98)!important;
- background:rgba(255,255,255,.94)!important;
- box-shadow:0 24px 75px rgba(10,55,34,.17),0 3px 12px rgba(10,55,34,.05)!important;
- -webkit-backdrop-filter:blur(22px) saturate(145%)!important;backdrop-filter:blur(22px) saturate(145%)!important;
- transform:none!important;filter:none!important;opacity:1!important;
-}
-#login>div:before{content:"";display:block;height:5px;margin:calc(clamp(23px,5vw,36px)*-1) calc(clamp(23px,5vw,36px)*-1) 25px;background:linear-gradient(90deg,#a9282d,#d5ad50,#087447,#d5ad50,#a9282d);border-radius:27px 27px 0 0}
-#login>div>div:first-child{
- width:62px!important;height:62px!important;margin:0 auto 17px!important;
- border-radius:19px!important;background:linear-gradient(145deg,#0b754a,#06432e)!important;
- color:#fff!important;font-size:25px!important;box-shadow:0 9px 22px #0b754a30,inset 0 1px 0 #ffffff70!important
-}
-#login h1{font-size:clamp(22px,5vw,27px)!important;line-height:1.15!important;color:#123e2c!important;text-align:center!important}
-#login>div>p{color:#738278!important;font-size:13px!important}
-#loginForm{margin-top:25px!important;display:flex!important;flex-direction:column!important;gap:12px!important}
-#loginForm input{
- box-sizing:border-box!important;width:100%!important;min-height:49px!important;padding:13px 15px!important;
- border-radius:13px!important;border:1px solid #dce7de!important;background:#fbfdfb!important;
- color:#173c2a!important;font-size:14px!important;line-height:1.35!important;box-shadow:none!important
-}
-#loginForm input::placeholder{color:#8b9a90!important}
-#loginForm input:focus{background:#fff!important;border-color:#27885a!important;box-shadow:0 0 0 4px #27885a1b!important}
-#loginError{margin:0!important}
-#loginBtn{
- min-height:49px!important;margin-top:3px!important;border-radius:13px!important;
- background:linear-gradient(135deg,#0b754a,#0a9259)!important;color:#fff!important;
- font-size:14px!important;letter-spacing:.01em!important;box-shadow:0 8px 19px #0b754a2c!important
-}
-#pwaInstall{
- min-height:45px!important;border-radius:13px!important;background:#eff7f0!important;
- border:1px solid #d9e9dc!important;color:#17603d!important;font-weight:750!important
-}
-#welcomeSplash{
- position:fixed!important;inset:0!important;z-index:200!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- width:100%!important;min-height:100dvh!important;height:100dvh!important;
- box-sizing:border-box!important;overflow:hidden!important;
- padding:max(22px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))!important;
- opacity:1;visibility:visible;pointer-events:auto;
-}
-#welcomeSplash.opacity-0{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-#welcomeSplash>.welcome-glass{
- display:block!important;position:relative!important;z-index:2!important;
- width:min(100%,390px)!important;max-width:390px!important;box-sizing:border-box!important;
- margin:auto!important;padding:30px 25px 25px!important;
- border-radius:30px!important;opacity:1!important;visibility:visible!important
-}
-#welcomeSplash .welcome-brandline{display:block!important;line-height:1.5!important;text-align:center!important}
-#welcomeSplash #welcomeCelestial{display:grid!important;place-items:center!important;width:92px!important;height:92px!important}
-#welcomeSplash #welcomeGreeting{display:block!important;color:#fff!important;line-height:1.18!important}
-#welcomeSplash #welcomeName{display:block!important;min-height:1.3em!important;color:#e4f8eb!important}
-#welcomeSplash .welcome-loader{display:block!important;width:100%!important}
-#welcomeSplash .welcome-loader-track{display:block!important;width:100%!important;height:6px!important}
-#welcomeSplash .welcome-loading-label{display:block!important}
-#welcomeSplash .welcome-loading-dots{display:flex!important}
-#welcomeSplash .welcome-orbit{position:absolute!important;inset:0!important;z-index:1!important}
-#welcomeSplash .welcome-orbit span{position:absolute!important}
-@media(max-width:420px){
- #login{padding-left:15px!important;padding-right:15px!important}
- #login>div{padding:24px 20px!important;border-radius:23px!important}
- #login>div:before{margin:-24px -20px 22px!important}
- #welcomeSplash>.welcome-glass{padding:27px 19px 22px!important;border-radius:25px!important}
- #welcomeSplash #welcomeGreeting{font-size:27px!important}
-}
-@media(max-height:620px){
- #login{align-items:start!important}
- #login>div{margin:auto!important}
- #welcomeSplash>.welcome-glass{padding-top:20px!important;padding-bottom:18px!important}
- #welcomeSplash .welcome-brandline{margin-bottom:14px!important}
- #welcomeSplash #welcomeCelestial{width:68px!important;height:68px!important;margin-bottom:12px!important;font-size:35px!important}
- #welcomeSplash #welcomeGreeting{margin-top:8px!important;font-size:25px!important}
- #welcomeSplash .welcome-loader{margin-top:17px!important}
- #welcomeSplash .welcome-loading-label{margin-top:10px!important}
- #welcomeSplash .welcome-glass>p:last-child{margin-top:12px!important}
-}
-@media(prefers-reduced-motion:reduce){
- #welcomeSplash,#welcomeSplash *{animation:none!important;transition:none!important}
-}
-</style>
-
-
-<style id="auth-session-gate">
-/* No mostrar el formulario mientras Firebase recupera una sesión persistente. */
-#login.auth-pending{visibility:hidden!important;pointer-events:none!important}
-#login:not(.auth-pending){visibility:visible!important}
-</style>
-
 </head>
 
 <div id="xmasLights" aria-hidden="true"></div>
@@ -655,7 +257,7 @@ html,body{min-height:100%;margin:0}
 </script>
 
 <body class="min-h-screen bg-slate-50 text-slate-800">
-<section id="login" class="fixed inset-0 z-50 grid place-items-center bg-slate-100 p-5 auth-pending"><div class="card w-full max-w-sm p-7">
+<section id="login" class="fixed inset-0 z-50 grid place-items-center bg-slate-100 p-5"><div class="card w-full max-w-sm p-7">
 <div class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-indigo-600 text-2xl font-extrabold text-white">M</div><h1 class="text-center text-xl font-extrabold">Control de Asistencia</h1><p class="mt-1 text-center text-sm text-slate-500">Minsales · Acceso autorizado</p>
 <form id="loginForm" class="mt-6 space-y-3"><input id="email" type="email" required autocomplete="username" placeholder="Correo electrónico" class="w-full rounded-xl border border-slate-300 p-3 text-sm"><input id="password" type="password" required autocomplete="current-password" placeholder="Contraseña" class="w-full rounded-xl border border-slate-300 p-3 text-sm"><p id="loginError" class="hidden whitespace-pre-line rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs leading-relaxed text-rose-700"></p><button id="loginBtn" class="btn w-full rounded-xl bg-indigo-600 p-3 font-bold text-white">Iniciar sesión</button></form><button id="pwaInstall" type="button" class="mt-3 w-full rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm font-bold text-indigo-700">↓ Descargar app</button></div></section>
 <div id="app" class="hidden min-h-screen">
@@ -663,7 +265,7 @@ html,body{min-height:100%;margin:0}
 <nav id="mainNav" class="mx-auto grid max-w-5xl grid-cols-4 gap-2 px-4 pb-3"><button id="tabAttendance" class="rounded-xl bg-indigo-600 py-2.5 text-sm font-bold text-white">Asistencia</button><button id="tabSchedules" class="hidden rounded-xl bg-slate-100 py-2.5 text-sm font-bold text-slate-600">Horarios</button><button id="tabReport" class="rounded-xl bg-slate-100 py-2.5 text-sm font-bold text-slate-600">Reportes</button><button id="tabGps" class="hidden rounded-xl bg-slate-100 py-2.5 text-sm font-bold text-slate-600">Ubicación GPS</button></nav></header>
 <main class="mx-auto max-w-5xl space-y-4 px-4 py-5 pb-20">
 <div class="xmas-greeting"><span class="lights">● ✦ ● ✦ ●</span><span>🎄 ¡Felices fiestas! Control de Asistencia</span><span class="lights">✦ ● ✦ ● ✦</span></div>
-<div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><b>Importante:</b> Con horario asignado: se permite marcar desde 60 minutos antes hasta 90 minutos después de la entrada. Sin horario asignado: se permite marcar de 5:00 a. m. a 6:30 p. m. Si intentas marcar antes o después, verás un aviso con la hora permitida o la indicación de contactar a la jefa. Los días libres no permiten marcación.</div>
+<div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><b>Importante:</b> Con horario asignado: se permite marcar desde 60 minutos antes hasta 30 minutos después de la entrada. Sin horario asignado: se permite marcar de 5:00 a. m. a 6:30 p. m. Si intentas marcar antes o después, verás un aviso con la hora permitida o la indicación de contactar a la jefa. Los días libres no permiten marcación.</div>
 <section id="attendanceView" class="space-y-4"><div class="card space-y-3 p-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><p class="text-xs font-bold uppercase tracking-wider text-slate-500" id="periodCaption">Semana actual</p><h2 id="periodTitle" class="text-lg font-extrabold">—</h2></div><div id="adminPeriodControls" class="hidden flex-wrap gap-2"><select id="viewMode" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="week">Semanal</option><option value="month">Mensual</option></select><button id="prevPeriod" class="rounded-xl bg-slate-100 px-3 py-2 font-bold">‹</button><button id="nextPeriod" class="rounded-xl bg-slate-100 px-3 py-2 font-bold">›</button><button id="todayPeriod" class="rounded-xl bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700">Hoy</button></div></div><div id="minsalInfo" class="rounded-xl bg-indigo-50 p-3 text-sm text-indigo-800">Vista semanal. Solo puedes registrar la fecha de hoy.</div>
 <div id="attendanceReminderPanel" class="hidden mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-white/80 p-3">
  <div class="min-w-0"><p class="text-sm font-extrabold text-indigo-900">🔔 Recordatorio de entrada</p><p id="reminderStatus" class="mt-0.5 text-xs text-slate-600">Recibe un aviso cuando llegue la hora de tu turno.</p></div>
@@ -788,32 +390,25 @@ html,body{min-height:100%;margin:0}
   </div>
  </div>
 </div>
-<div id="scheduleModal" class="hidden fixed inset-0 z-40 grid place-items-center bg-slate-950/50 p-4"><div class="card w-full max-w-sm p-5"><h3 class="font-extrabold">Configurar horario</h3><p id="scheduleSubtitle" class="mt-1 text-sm text-slate-500"></p><label class="mt-4 flex items-center gap-2 text-sm font-semibold"><input id="scheduleOff" type="checkbox" class="h-4 w-4"> Día libre</label><div id="scheduleTimes" class="mt-3 grid grid-cols-2 gap-3"><label class="text-xs font-bold text-slate-600">Entrada<input id="scheduleStart" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">Salida<input id="scheduleEnd" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label></div><p class="mt-3 text-[11px] text-slate-500">La ventana de marcación será desde 60 minutos antes hasta 1 hora y 90 minutos después de la hora de entrada. Después de 5 minutos se mostrará una advertencia de marcación tardía.</p><div class="mt-4 flex gap-2"><button id="cancelSchedule" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="saveSchedule" class="flex-1 rounded-xl bg-indigo-600 p-3 font-bold text-white">Guardar horario</button></div></div></div><div id="supervisorExitModal" class="hidden fixed inset-0 z-[80] grid place-items-center bg-slate-950/70 p-4"><form id="supervisorExitForm" class="card w-full max-w-sm p-5"><div class="mb-2 grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-xl">🔒</div><h3 class="font-extrabold">Proteger sesión del supervisor</h3><p class="mt-1 text-sm text-slate-500">Para cerrar la sesión del supervisor debes confirmar su contraseña.</p><label for="supervisorExitPassword" class="mt-4 block text-xs font-bold text-slate-600">Contraseña del supervisor</label><input id="supervisorExitPassword" type="password" required autocomplete="current-password" class="mt-1 w-full rounded-xl border border-slate-300 p-3" placeholder="Introduce la contraseña"><p id="supervisorExitError" class="mt-2 hidden text-sm text-rose-600"></p><div class="mt-4 flex gap-2"><button type="button" id="cancelSupervisorExit" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="confirmSupervisorExit" class="flex-1 rounded-xl bg-rose-600 p-3 font-bold text-white">Confirmar salida</button></div></form></div><div id="welcomeSplash" class="fixed inset-0 z-[200] flex items-center justify-center p-6 text-center text-white">
- <div class="welcome-orbit" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span><span>✧</span></div>
- <div class="welcome-glass w-full max-w-sm">
-  <div class="welcome-brandline"><span>✦</span> EXPERIENCIA NAVIDEÑA <span>✦</span></div>
-  <div id="welcomeCelestial" class="celestial welcome-emblem mx-auto mb-5 grid h-24 w-24 place-items-center rounded-[30px] text-5xl" aria-hidden="true">🎄</div>
-  <p class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-100">Control de Asistencia Minsales</p>
-  <h1 id="welcomeGreeting" class="mt-3 text-3xl font-extrabold">Buenos días</h1>
-  <p id="welcomeName" class="mt-2 text-lg font-semibold text-emerald-50"></p>
-  <div class="welcome-loader mt-8" role="progressbar" aria-label="Preparando aplicación"><div class="welcome-loader-track"><span></span></div></div>
-  <p class="welcome-loading-label mt-4 text-xs font-semibold tracking-wide text-emerald-100">Preparando tu espacio de trabajo</p>
-  <div class="welcome-loading-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-  <p class="mt-6 text-[10px] font-medium tracking-[.18em] text-white/50">QUE TENGAS UNA EXCELENTE JORNADA</p>
+<div id="scheduleModal" class="hidden fixed inset-0 z-40 grid place-items-center bg-slate-950/50 p-4"><div class="card w-full max-w-sm p-5"><h3 class="font-extrabold">Configurar horario</h3><p id="scheduleSubtitle" class="mt-1 text-sm text-slate-500"></p><label class="mt-4 flex items-center gap-2 text-sm font-semibold"><input id="scheduleOff" type="checkbox" class="h-4 w-4"> Día libre</label><div id="scheduleTimes" class="mt-3 grid grid-cols-2 gap-3"><label class="text-xs font-bold text-slate-600">Entrada<input id="scheduleStart" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">Salida<input id="scheduleEnd" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label></div><p class="mt-3 text-[11px] text-slate-500">La ventana de marcación será desde 60 minutos antes hasta 1 hora y 30 minutos después de la hora de entrada. Después de 5 minutos se mostrará una advertencia de marcación tardía.</p><div class="mt-4 flex gap-2"><button id="cancelSchedule" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="saveSchedule" class="flex-1 rounded-xl bg-indigo-600 p-3 font-bold text-white">Guardar horario</button></div></div></div><div id="supervisorExitModal" class="hidden fixed inset-0 z-[80] grid place-items-center bg-slate-950/70 p-4"><form id="supervisorExitForm" class="card w-full max-w-sm p-5"><div class="mb-2 grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-xl">🔒</div><h3 class="font-extrabold">Proteger sesión del supervisor</h3><p class="mt-1 text-sm text-slate-500">Para cerrar la sesión del supervisor debes confirmar su contraseña.</p><label for="supervisorExitPassword" class="mt-4 block text-xs font-bold text-slate-600">Contraseña del supervisor</label><input id="supervisorExitPassword" type="password" required autocomplete="current-password" class="mt-1 w-full rounded-xl border border-slate-300 p-3" placeholder="Introduce la contraseña"><p id="supervisorExitError" class="mt-2 hidden text-sm text-rose-600"></p><div class="mt-4 flex gap-2"><button type="button" id="cancelSupervisorExit" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="confirmSupervisorExit" class="flex-1 rounded-xl bg-rose-600 p-3 font-bold text-white">Confirmar salida</button></div></form></div><div id="welcomeSplash" class="fixed inset-0 z-[200] flex items-center justify-center bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 p-6 text-center text-white transition-opacity duration-500">
+ <div class="max-w-sm">
+  <div id="welcomeCelestial" class="celestial mx-auto mb-6 grid h-24 w-24 place-items-center rounded-3xl border border-white/20 bg-white/10 text-5xl shadow-2xl" aria-hidden="true">☀️</div>
+  <p class="text-xs font-bold uppercase tracking-[0.25em] text-indigo-200">Control de Asistencia Minsales</p>
+  <h1 id="welcomeGreeting" class="mt-4 text-3xl font-extrabold">Buenos días</h1>
+  <p id="welcomeName" class="mt-2 text-xl font-semibold text-indigo-100"></p>
+  <p class="mt-6 text-xs text-slate-300">Preparando tu espacio de trabajo…</p>
  </div>
 </div>
 <div id="toast" class="fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xl"></div>
 <script type="module">
 import{initializeApp}from'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence,EmailAuthProvider,reauthenticateWithCredential}from'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,EmailAuthProvider,reauthenticateWithCredential}from'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
 import{getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,getDoc,onSnapshot,serverTimestamp}from'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 const firebaseConfig={apiKey:'AIzaSyCJUpWyI0Qw3L5MRB6wra122OcagbitbcM',authDomain:'minsal-b3073.firebaseapp.com',projectId:'minsal-b3073',storageBucket:'minsal-b3073.firebasestorage.app',messagingSenderId:'1077112473689',appId:'1:1077112473689:web:39a7e0caee255f4f0a4948'};
 const ROOT=['artifacts','mensales-asistencia-app','public','data'];
 const USERS={pv63hlYkYSRmXdM4ei9qgBhdWd83:'minsal',VGqx0YRg33T40eUCDQvfT19X4Bg1:'admin',omz3QCdEMBesfxYjUC53ZwuZBOQ2:'admin',JsiF4oXezGMRcGzdSNfji3JIBlU2:'supervisor'};
 const STATUS={'✓':{name:'Asistió',cls:'bg-emerald-100 text-emerald-800 border-emerald-300'},L:{name:'Libre',cls:'bg-sky-100 text-sky-800 border-sky-300'},X:{name:'Faltó',cls:'bg-rose-100 text-rose-800 border-rose-300'},I:{name:'Incapacidad',cls:'bg-violet-100 text-violet-800 border-violet-300'},P:{name:'Permiso',cls:'bg-amber-100 text-amber-800 border-amber-300'},'-':{name:'Pendiente',cls:'bg-slate-100 text-slate-500 border-slate-200'}};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-// Mantener la sesión iniciada entre recargas y aperturas del navegador.
-try{await setPersistence(auth,browserLocalPersistence);}catch(persistenceError){console.warn('No se pudo configurar persistencia local; se conserva la persistencia predeterminada de Firebase:',persistenceError);}
 let user=null,role=null,employees=[],attendance={},schedules={},unsubEmp=null,unsubAtt=null,unsubSchedules=null,scheduleTarget=null,periodDate=new Date(),mode='week',selected=null,editTarget=null,selectedStatus=null,editingStatus=null,autoCloseBusy=false,autoCloseTimer=null,employeesLoaded=false,attendanceLoaded=false,schedulesLoaded=false;
 window.__scheduleImportBridge={
  get role(){return role},
@@ -1039,10 +634,10 @@ function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden')
 }
 function showFirebaseError(err,context){console.error(`[${context}]`,err);toast(firebaseErrorInfo(err,context));}function setSync(s){$('sync').textContent=s;$('sync').className='rounded-full px-2 py-1 text-[10px] font-bold '+(s==='En vivo'?'bg-emerald-50 text-emerald-700':s==='Guardando'?'bg-indigo-50 text-indigo-700':'bg-rose-50 text-rose-700')}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;$('loginBtn').textContent='Verificando...';$('loginError').classList.add('hidden');try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(err){console.error('ERROR FIREBASE LOGIN:',err);$('loginError').textContent=firebaseErrorInfo(err,'No se pudo iniciar sesión');$('loginError').classList.remove('hidden')}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Iniciar sesión'}});
-onAuthStateChanged(auth,u=>{const welcome=$('welcomeSplash');if(welcome){welcome.classList.add('opacity-0');window.setTimeout(()=>welcome.remove(),650);}user=u;if(!u){$('login').classList.remove('auth-pending');if(unsubEmp)unsubEmp();if(unsubAtt)unsubAtt();if(autoCloseTimer){clearInterval(autoCloseTimer);autoCloseTimer=null;}$('app').classList.add('hidden');$('login').classList.remove('hidden');return}role=USERS[u.uid];if(!role){$('login').classList.remove('auth-pending');$('login').classList.remove('hidden');$('app').classList.add('hidden');$('loginError').textContent='Acceso rechazado por la aplicación.\nCódigo: app/role-not-configured\nDetalle: la cuenta sí inició sesión en Firebase, pero su UID no aparece en el objeto USERS del HTML. No cambies la contraseña; verifica el UID y el rol configurado.';$('loginError').classList.remove('hidden');signOut(auth).catch(err=>console.error('No se pudo cerrar sesión sin rol:',err));return}$('login').classList.remove('auth-pending');$('login').classList.add('hidden');$('app').classList.remove('hidden');const accountEmail=String(u.email||'').trim().toLowerCase();
+onAuthStateChanged(auth,u=>{user=u;if(!u){if(unsubEmp)unsubEmp();if(unsubAtt)unsubAtt();if(autoCloseTimer){clearInterval(autoCloseTimer);autoCloseTimer=null;}$('app').classList.add('hidden');$('login').classList.remove('hidden');return}role=USERS[u.uid];if(!role){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('loginError').textContent='Acceso rechazado por la aplicación.\nCódigo: app/role-not-configured\nDetalle: la cuenta sí inició sesión en Firebase, pero su UID no aparece en el objeto USERS del HTML. No cambies la contraseña; verifica el UID y el rol configurado.';$('loginError').classList.remove('hidden');signOut(auth).catch(err=>console.error('No se pudo cerrar sesión sin rol:',err));return}$('login').classList.add('hidden');$('app').classList.remove('hidden');const accountEmail=String(u.email||'').trim().toLowerCase();
 const personalizedTitle=accountEmail==='carlosmarcenaro64@gmail.com'?'Señor Carlos':accountEmail==='krissia.rosa@isss.gob.sv'?'Jefa Krissia':'';
 $('roleLabel').textContent=personalizedTitle|| (role==='admin'?'Administración':role==='supervisor'?'Supervisor automático':'Acceso Minsales');
-if(personalizedTitle){$('welcomeName').textContent=personalizedTitle;}$('adminPeriodControls').classList.toggle('hidden',role!=='admin');$('adminNotificationTestPanel').classList.toggle('hidden',role!=='admin');$('minsalInfo').classList.toggle('hidden',role!=='minsal');$('minsalInfo').textContent=role==='minsal'?'Vista semanal. Solo puedes registrar la fecha de hoy dentro de la ventana de tu horario: 60 minutos antes y hasta 90 minutos después de la entrada.':'Recuperación automática: al iniciar sesión revisa el día anterior y registra L/X pendientes. El supervisor también cierra el día actual después de las 7:00 p. m.';$('addEmployee').classList.toggle('hidden',role!=='admin');$('tabReport').classList.toggle('hidden',role!=='admin');$('tabSchedules').classList.toggle('hidden',role!=='admin');$('tabGps').classList.toggle('hidden',role!=='admin');$('mainNav').classList.toggle('grid-cols-4',role==='admin');$('mainNav').classList.toggle('grid-cols-2',role==='supervisor');$('mainNav').classList.toggle('grid-cols-1',role==='minsal');$('reportView').classList.add('hidden');$('gpsView').classList.add('hidden');$('scheduleManagerView').classList.add('hidden');$('attendanceView').classList.remove('hidden');startListeners();
+if(personalizedTitle){$('welcomeName').textContent=personalizedTitle;}$('adminPeriodControls').classList.toggle('hidden',role!=='admin');$('adminNotificationTestPanel').classList.toggle('hidden',role!=='admin');$('minsalInfo').classList.toggle('hidden',role!=='minsal');$('minsalInfo').textContent=role==='minsal'?'Vista semanal. Solo puedes registrar la fecha de hoy dentro de la ventana de tu horario: 60 minutos antes y hasta 30 minutos después de la entrada.':'Recuperación automática: al iniciar sesión revisa el día anterior y registra L/X pendientes. El supervisor también cierra el día actual después de las 7:00 p. m.';$('addEmployee').classList.toggle('hidden',role!=='admin');$('tabReport').classList.toggle('hidden',role!=='admin');$('tabSchedules').classList.toggle('hidden',role!=='admin');$('tabGps').classList.toggle('hidden',role!=='admin');$('mainNav').classList.toggle('grid-cols-4',role==='admin');$('mainNav').classList.toggle('grid-cols-2',role==='supervisor');$('mainNav').classList.toggle('grid-cols-1',role==='minsal');$('reportView').classList.add('hidden');$('gpsView').classList.add('hidden');$('scheduleManagerView').classList.add('hidden');$('attendanceView').classList.remove('hidden');startListeners();
 if(role==='minsal'){
  // Solicitud puntual al iniciar sesión; no activa seguimiento continuo.
  getCurrentGpsPosition().then(pos=>{
@@ -1786,25 +1381,4 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 
 })();
 </script>
-
-<script id="auth-loading-failsafe">
-/* La bienvenida es decorativa: nunca debe bloquear el acceso a la aplicación. */
-(function(){
- const dismissWelcome=()=>{
-  const splash=document.getElementById('welcomeSplash');
-  if(!splash)return;
-  splash.classList.add('opacity-0');
-  window.setTimeout(()=>{if(splash.isConnected)splash.remove();},700);
- };
- // Cierra la animación aunque Firebase tarde o falle al inicializar.
- window.setTimeout(dismissWelcome,3200);
- // Si Firebase todavía no ha resuelto el estado, permite al usuario acceder al formulario.
- window.setTimeout(()=>{
-  const login=document.getElementById('login');
-  if(login&&login.classList.contains('auth-pending'))login.classList.remove('auth-pending');
-  dismissWelcome();
- },5200);
-})();
-</script>
-
 </body></html>
