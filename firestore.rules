@@ -111,6 +111,19 @@ service cloud.firestore {
           && request.resource.data.lateMinutes <= 90
         )
       )
+      // La tardanza solo aplica a Asistió; otros estados deben quedar en cero.
+      && (
+        request.resource.data.status == '✓'
+        || (
+          (!request.resource.data.keys().hasAny(['late']) || request.resource.data.late == false)
+          && (!request.resource.data.keys().hasAny(['lateMinutes']) || request.resource.data.lateMinutes == 0)
+        )
+      )
+      && (
+        !request.resource.data.keys().hasAny(['late'])
+        || !request.resource.data.keys().hasAny(['lateMinutes'])
+        || request.resource.data.late == (request.resource.data.lateMinutes > 0)
+      )
 
       && (
         isCreate

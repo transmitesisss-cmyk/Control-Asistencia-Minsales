@@ -1,4 +1,4 @@
-const CACHE_NAME = 'control-asistencia-minsales-tardanza-90-v1';
+const CACHE_NAME = 'control-asistencia-minsales-tardanza-90-v2';
 const APP_SHELL = [
   './',
   './index.html',
