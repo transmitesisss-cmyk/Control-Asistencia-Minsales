@@ -387,6 +387,138 @@ input:focus,select:focus,textarea:focus{background:#fff!important;border-color:#
 @media(prefers-reduced-motion:reduce){#welcomeSplash:before,#welcomeSplash:after,.welcome-glass,.welcome-emblem,.welcome-emblem:after,.welcome-loader-track span,.welcome-loading-label,.welcome-loading-dots i,.welcome-orbit span{animation:none!important}}
 </style>
 
+
+<style id="professional-christmas-redesign">
+:root{--pro-forest:#0b4934;--pro-pine:#087447;--pro-red:#a9282d;--pro-gold:#c89a3c;--pro-ink:#18352a;--pro-muted:#64766d;--pro-glass:rgba(255,255,255,.82)}
+html{scroll-behavior:smooth}
+body{
+ font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;color:var(--pro-ink)!important;
+ background:
+ radial-gradient(ellipse at 8% 0%,rgba(16,145,87,.12),transparent 32%),
+ radial-gradient(ellipse at 96% 4%,rgba(185,40,45,.09),transparent 28%),
+ linear-gradient(145deg,#edf5ef 0%,#f6f8f5 52%,#fbf6f0 100%)!important;
+ background-attachment:fixed!important
+}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;background-image:radial-gradient(1.5px 1.5px at 20px 20px,#fff 99%,transparent),radial-gradient(1px 1px at 80px 90px,#d5b76e 99%,transparent);background-size:145px 130px;animation:proSnow 20s linear infinite}
+#app,#login,#welcomeSplash{position:relative;z-index:1}
+#app>header{
+ background:rgba(250,253,250,.88)!important;border-bottom:1px solid rgba(255,255,255,.95)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important;
+ box-shadow:0 8px 30px rgba(18,53,38,.08)!important;position:sticky
+}
+#app>header:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#a9282d,#d6b35d,#0b754a,#d6b35d,#a9282d)}
+#app>header>div{padding-top:17px!important;padding-bottom:12px!important}
+#app>header .rounded-xl.bg-indigo-600{background:linear-gradient(145deg,#0b754a,#07442f)!important;border:1px solid #ffffff80;box-shadow:0 6px 15px #0b754a2b}
+#app>header h1{font-size:15px!important;letter-spacing:-.035em;color:#123c2b}
+#roleLabel{color:#718278!important}
+#sync{border:1px solid #e8d8a9;background:#fff9e9!important;color:#86651f!important;border-radius:999px!important}
+#pwaInstallHeader{background:linear-gradient(135deg,#0b754a,#0b9860)!important;border:1px solid #ffffff80!important;box-shadow:0 5px 14px #0b754a25!important;border-radius:12px!important}
+#logout{background:#fff!important;color:#7c3033!important;border:1px solid #efd8d8!important;border-radius:12px!important}
+#mainNav{padding-top:2px!important;padding-bottom:12px!important;gap:7px!important}
+#mainNav button{
+ border-radius:13px!important;padding-top:10px!important;padding-bottom:10px!important;
+ border:1px solid #e4ebe5!important;background:#f3f7f3!important;color:#52675b!important;
+ font-size:12px!important;font-weight:750!important;box-shadow:none!important
+}
+#mainNav #tabAttendance.bg-indigo-600,#mainNav button.bg-indigo-600{
+ color:#fff!important;background:linear-gradient(135deg,#0b754a,#0a9860)!important;
+ border-color:#0b754a!important;box-shadow:0 6px 15px #0b754a2b!important
+}
+main{max-width:1040px!important;padding-top:22px!important}
+.xmas-greeting{
+ border:1px solid #e7eadc!important;border-radius:17px!important;
+ background:linear-gradient(105deg,#edf8ef 0%,#fffdf7 55%,#fff1ef 100%)!important;
+ color:#23543c!important;padding:12px 16px!important;font-size:12px!important;
+ font-weight:800!important;letter-spacing:.015em;box-shadow:0 5px 18px #193e2a0a!important;
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+}
+.xmas-greeting .lights{color:#b58b35!important;text-shadow:0 0 8px #e9d18b}
+main>.rounded-xl.border.border-amber-200{
+ border:1px solid #e9d9aa!important;background:#fffaf0!important;color:#705a2b!important;
+ border-radius:14px!important;padding:12px 15px!important;line-height:1.55!important;
+ box-shadow:0 4px 14px #785b1608!important
+}
+.card{
+ background:var(--pro-glass)!important;border:1px solid #e6ede7!important;
+ border-radius:21px!important;box-shadow:0 8px 28px rgba(25,62,42,.055)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(130%)!important;backdrop-filter:blur(16px) saturate(130%)!important;
+ transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important
+}
+.card:hover{border-color:#d5e5d8!important;box-shadow:0 12px 34px rgba(25,62,42,.09)!important}
+#attendanceView>.card:first-child{
+ background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(240,248,241,.9))!important;
+ border-color:#dfeae1!important
+}
+#periodCaption{color:#7b8a80!important;font-size:10px!important;letter-spacing:.13em!important}
+#periodTitle{color:#153f2d!important;font-size:21px!important;letter-spacing:-.04em!important}
+#adminPeriodControls select,#adminPeriodControls button{border-radius:11px!important;border-color:#e1e9e2!important}
+#minsalInfo,#minsalEmployeeChooser{
+ background:#f0f8f2!important;border:1px solid #dcecdf!important;border-radius:15px!important;
+ color:#28553c!important;box-shadow:none!important
+}
+#employeeList>.card{background:#fff!important;border-color:#e6ece7!important;border-radius:19px!important}
+#employeeList .daycell{
+ border-radius:10px!important;border:1px solid #e8eee9!important;box-shadow:none!important;
+ font-weight:800!important;min-height:38px;transition:transform .18s ease,box-shadow .18s ease!important
+}
+#employeeList .daycell:not(:disabled):hover{transform:translateY(-2px)!important;box-shadow:0 5px 12px #174e3020!important}
+#employeeList h3{color:#173f2d!important;letter-spacing:-.02em}
+#employeeList .text-slate-500{color:#78877e!important}
+#addEmployee{border:1px dashed #9fbea9!important;background:#f2f8f3!important;color:#17613e!important;border-radius:16px!important}
+section[id$="View"] h2,section[id$="View"] h3{letter-spacing:-.025em}
+#reportView>.card{background:#fff!important}
+#reportView>.card>.rounded-2xl{
+ background:linear-gradient(115deg,#0b4934,#087447 65%,#a9282d)!important;
+ border:1px solid #ffffff40!important;border-radius:18px!important;box-shadow:0 10px 22px #0b49342b!important
+}
+#reportView>.card>.rounded-2xl p{color:#e7f4eb!important}
+#scheduleManagerView>.card,#gpsView>.card{background:#fff!important}
+#scheduleManagerView h2,#gpsView h2,#reportView h2{color:#173f2d!important}
+button:not(:disabled){transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important}
+button:not(:disabled):hover{filter:brightness(1.025);transform:translateY(-1px)}
+button:not(:disabled):active{transform:scale(.98)}
+input,select,textarea{
+ background:#fff!important;border:1px solid #dce6de!important;border-radius:12px!important;
+ color:#1c3c2c!important;box-shadow:inset 0 1px 2px #123c2b06!important
+}
+input:focus,select:focus,textarea:focus{border-color:#299568!important;box-shadow:0 0 0 3px #2995681c!important;outline:none!important}
+#login>div{
+ border:1px solid #e4ece5!important;border-radius:26px!important;background:rgba(255,255,255,.92)!important;
+ box-shadow:0 25px 80px #153e2b20!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)
+}
+#login>div>div:first-child{background:linear-gradient(145deg,#0b754a,#06432e)!important;box-shadow:0 8px 18px #0b754a30!important}
+#login h1{color:#143f2d!important;letter-spacing:-.04em}
+#loginBtn,#confirmStatus,#saveEmployee,#saveEdit,#pwaInstall{
+ background:linear-gradient(135deg,#0b754a,#0b9860)!important;border:1px solid #ffffff70!important;
+ box-shadow:0 7px 17px #0b754a25!important;border-radius:13px!important
+}
+#statusModal,#whatsAppNoticeModal,#employeeModal,#editModal,#scheduleImportModal,#scheduleModal,#supervisorExitModal{
+ background:rgba(6,26,17,.55)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important
+}
+#statusModal>div,#whatsAppNoticeModal>div,#employeeModal>div,#editModal>div,#scheduleImportModal>div,#scheduleModal>div,#supervisorExitModal form{
+ border-radius:24px!important;border:1px solid #fff!important;background:linear-gradient(145deg,#fff,#f4f8f4)!important;
+ box-shadow:0 28px 80px #001b1070!important;-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important
+}
+#statusModal>div:before,#employeeModal>div:before,#editModal>div:before,#whatsAppNoticeModal>div:before{
+ content:"";display:block;height:4px;margin:-20px -20px 16px;background:linear-gradient(90deg,#a9282d,#d6b35d,#0b754a)
+}
+#statusTitle,#employeeModalTitle,#editModal h3{color:#12452f!important}
+#toast{border-radius:14px!important;background:#123e2c!important;box-shadow:0 12px 30px #001b1040!important}
+footer{color:#7a8a80}
+@keyframes proSnow{to{background-position:0 130px,0 130px}}
+@media(max-width:640px){
+ main{padding:14px 11px 80px!important;gap:13px!important}
+ .xmas-greeting{font-size:11px!important;gap:5px!important}
+ #mainNav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #mainNav button{font-size:10px!important;padding-left:3px!important;padding-right:3px!important}
+ #periodTitle{font-size:18px!important}
+ .card{border-radius:18px!important}
+ #employeeList>.card{padding:13px!important}
+ #pwaInstallHeader{font-size:10px!important;padding:8px!important}
+}
+@media(prefers-reduced-motion:reduce){body:before{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
 </head>
 
 <div id="xmasLights" aria-hidden="true"></div>
@@ -426,7 +558,7 @@ input:focus,select:focus,textarea:focus{background:#fff!important;border-color:#
 <nav id="mainNav" class="mx-auto grid max-w-5xl grid-cols-4 gap-2 px-4 pb-3"><button id="tabAttendance" class="rounded-xl bg-indigo-600 py-2.5 text-sm font-bold text-white">Asistencia</button><button id="tabSchedules" class="hidden rounded-xl bg-slate-100 py-2.5 text-sm font-bold text-slate-600">Horarios</button><button id="tabReport" class="rounded-xl bg-slate-100 py-2.5 text-sm font-bold text-slate-600">Reportes</button><button id="tabGps" class="hidden rounded-xl bg-slate-100 py-2.5 text-sm font-bold text-slate-600">Ubicación GPS</button></nav></header>
 <main class="mx-auto max-w-5xl space-y-4 px-4 py-5 pb-20">
 <div class="xmas-greeting"><span class="lights">● ✦ ● ✦ ●</span><span>🎄 ¡Felices fiestas! Control de Asistencia</span><span class="lights">✦ ● ✦ ● ✦</span></div>
-<div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><b>Importante:</b> Con horario asignado: se permite marcar desde 60 minutos antes hasta 30 minutos después de la entrada. Sin horario asignado: se permite marcar de 5:00 a. m. a 6:30 p. m. Si intentas marcar antes o después, verás un aviso con la hora permitida o la indicación de contactar a la jefa. Los días libres no permiten marcación.</div>
+<div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><b>Importante:</b> Con horario asignado: se permite marcar desde 60 minutos antes hasta 90 minutos después de la entrada. Sin horario asignado: se permite marcar de 5:00 a. m. a 6:30 p. m. Si intentas marcar antes o después, verás un aviso con la hora permitida o la indicación de contactar a la jefa. Los días libres no permiten marcación.</div>
 <section id="attendanceView" class="space-y-4"><div class="card space-y-3 p-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><p class="text-xs font-bold uppercase tracking-wider text-slate-500" id="periodCaption">Semana actual</p><h2 id="periodTitle" class="text-lg font-extrabold">—</h2></div><div id="adminPeriodControls" class="hidden flex-wrap gap-2"><select id="viewMode" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="week">Semanal</option><option value="month">Mensual</option></select><button id="prevPeriod" class="rounded-xl bg-slate-100 px-3 py-2 font-bold">‹</button><button id="nextPeriod" class="rounded-xl bg-slate-100 px-3 py-2 font-bold">›</button><button id="todayPeriod" class="rounded-xl bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700">Hoy</button></div></div><div id="minsalInfo" class="rounded-xl bg-indigo-50 p-3 text-sm text-indigo-800">Vista semanal. Solo puedes registrar la fecha de hoy.</div>
 <div id="attendanceReminderPanel" class="hidden mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-white/80 p-3">
  <div class="min-w-0"><p class="text-sm font-extrabold text-indigo-900">🔔 Recordatorio de entrada</p><p id="reminderStatus" class="mt-0.5 text-xs text-slate-600">Recibe un aviso cuando llegue la hora de tu turno.</p></div>
@@ -551,7 +683,7 @@ input:focus,select:focus,textarea:focus{background:#fff!important;border-color:#
   </div>
  </div>
 </div>
-<div id="scheduleModal" class="hidden fixed inset-0 z-40 grid place-items-center bg-slate-950/50 p-4"><div class="card w-full max-w-sm p-5"><h3 class="font-extrabold">Configurar horario</h3><p id="scheduleSubtitle" class="mt-1 text-sm text-slate-500"></p><label class="mt-4 flex items-center gap-2 text-sm font-semibold"><input id="scheduleOff" type="checkbox" class="h-4 w-4"> Día libre</label><div id="scheduleTimes" class="mt-3 grid grid-cols-2 gap-3"><label class="text-xs font-bold text-slate-600">Entrada<input id="scheduleStart" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">Salida<input id="scheduleEnd" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label></div><p class="mt-3 text-[11px] text-slate-500">La ventana de marcación será desde 60 minutos antes hasta 1 hora y 30 minutos después de la hora de entrada. Después de 5 minutos se mostrará una advertencia de marcación tardía.</p><div class="mt-4 flex gap-2"><button id="cancelSchedule" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="saveSchedule" class="flex-1 rounded-xl bg-indigo-600 p-3 font-bold text-white">Guardar horario</button></div></div></div><div id="supervisorExitModal" class="hidden fixed inset-0 z-[80] grid place-items-center bg-slate-950/70 p-4"><form id="supervisorExitForm" class="card w-full max-w-sm p-5"><div class="mb-2 grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-xl">🔒</div><h3 class="font-extrabold">Proteger sesión del supervisor</h3><p class="mt-1 text-sm text-slate-500">Para cerrar la sesión del supervisor debes confirmar su contraseña.</p><label for="supervisorExitPassword" class="mt-4 block text-xs font-bold text-slate-600">Contraseña del supervisor</label><input id="supervisorExitPassword" type="password" required autocomplete="current-password" class="mt-1 w-full rounded-xl border border-slate-300 p-3" placeholder="Introduce la contraseña"><p id="supervisorExitError" class="mt-2 hidden text-sm text-rose-600"></p><div class="mt-4 flex gap-2"><button type="button" id="cancelSupervisorExit" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="confirmSupervisorExit" class="flex-1 rounded-xl bg-rose-600 p-3 font-bold text-white">Confirmar salida</button></div></form></div><div id="welcomeSplash" class="fixed inset-0 z-[200] flex items-center justify-center p-6 text-center text-white">
+<div id="scheduleModal" class="hidden fixed inset-0 z-40 grid place-items-center bg-slate-950/50 p-4"><div class="card w-full max-w-sm p-5"><h3 class="font-extrabold">Configurar horario</h3><p id="scheduleSubtitle" class="mt-1 text-sm text-slate-500"></p><label class="mt-4 flex items-center gap-2 text-sm font-semibold"><input id="scheduleOff" type="checkbox" class="h-4 w-4"> Día libre</label><div id="scheduleTimes" class="mt-3 grid grid-cols-2 gap-3"><label class="text-xs font-bold text-slate-600">Entrada<input id="scheduleStart" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">Salida<input id="scheduleEnd" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label></div><p class="mt-3 text-[11px] text-slate-500">La ventana de marcación será desde 60 minutos antes hasta 1 hora y 90 minutos después de la hora de entrada. Después de 5 minutos se mostrará una advertencia de marcación tardía.</p><div class="mt-4 flex gap-2"><button id="cancelSchedule" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="saveSchedule" class="flex-1 rounded-xl bg-indigo-600 p-3 font-bold text-white">Guardar horario</button></div></div></div><div id="supervisorExitModal" class="hidden fixed inset-0 z-[80] grid place-items-center bg-slate-950/70 p-4"><form id="supervisorExitForm" class="card w-full max-w-sm p-5"><div class="mb-2 grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-xl">🔒</div><h3 class="font-extrabold">Proteger sesión del supervisor</h3><p class="mt-1 text-sm text-slate-500">Para cerrar la sesión del supervisor debes confirmar su contraseña.</p><label for="supervisorExitPassword" class="mt-4 block text-xs font-bold text-slate-600">Contraseña del supervisor</label><input id="supervisorExitPassword" type="password" required autocomplete="current-password" class="mt-1 w-full rounded-xl border border-slate-300 p-3" placeholder="Introduce la contraseña"><p id="supervisorExitError" class="mt-2 hidden text-sm text-rose-600"></p><div class="mt-4 flex gap-2"><button type="button" id="cancelSupervisorExit" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="confirmSupervisorExit" class="flex-1 rounded-xl bg-rose-600 p-3 font-bold text-white">Confirmar salida</button></div></form></div><div id="welcomeSplash" class="fixed inset-0 z-[200] flex items-center justify-center p-6 text-center text-white">
  <div class="welcome-orbit" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span><span>✧</span></div>
  <div class="welcome-glass w-full max-w-sm">
   <div class="welcome-brandline"><span>✦</span> EXPERIENCIA NAVIDEÑA <span>✦</span></div>
@@ -803,7 +935,7 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBt
 onAuthStateChanged(auth,u=>{user=u;if(!u){if(unsubEmp)unsubEmp();if(unsubAtt)unsubAtt();if(autoCloseTimer){clearInterval(autoCloseTimer);autoCloseTimer=null;}$('app').classList.add('hidden');$('login').classList.remove('hidden');return}role=USERS[u.uid];if(!role){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('loginError').textContent='Acceso rechazado por la aplicación.\nCódigo: app/role-not-configured\nDetalle: la cuenta sí inició sesión en Firebase, pero su UID no aparece en el objeto USERS del HTML. No cambies la contraseña; verifica el UID y el rol configurado.';$('loginError').classList.remove('hidden');signOut(auth).catch(err=>console.error('No se pudo cerrar sesión sin rol:',err));return}$('login').classList.add('hidden');$('app').classList.remove('hidden');const accountEmail=String(u.email||'').trim().toLowerCase();
 const personalizedTitle=accountEmail==='carlosmarcenaro64@gmail.com'?'Señor Carlos':accountEmail==='krissia.rosa@isss.gob.sv'?'Jefa Krissia':'';
 $('roleLabel').textContent=personalizedTitle|| (role==='admin'?'Administración':role==='supervisor'?'Supervisor automático':'Acceso Minsales');
-if(personalizedTitle){$('welcomeName').textContent=personalizedTitle;}$('adminPeriodControls').classList.toggle('hidden',role!=='admin');$('adminNotificationTestPanel').classList.toggle('hidden',role!=='admin');$('minsalInfo').classList.toggle('hidden',role!=='minsal');$('minsalInfo').textContent=role==='minsal'?'Vista semanal. Solo puedes registrar la fecha de hoy dentro de la ventana de tu horario: 60 minutos antes y hasta 30 minutos después de la entrada.':'Recuperación automática: al iniciar sesión revisa el día anterior y registra L/X pendientes. El supervisor también cierra el día actual después de las 7:00 p. m.';$('addEmployee').classList.toggle('hidden',role!=='admin');$('tabReport').classList.toggle('hidden',role!=='admin');$('tabSchedules').classList.toggle('hidden',role!=='admin');$('tabGps').classList.toggle('hidden',role!=='admin');$('mainNav').classList.toggle('grid-cols-4',role==='admin');$('mainNav').classList.toggle('grid-cols-2',role==='supervisor');$('mainNav').classList.toggle('grid-cols-1',role==='minsal');$('reportView').classList.add('hidden');$('gpsView').classList.add('hidden');$('scheduleManagerView').classList.add('hidden');$('attendanceView').classList.remove('hidden');startListeners();
+if(personalizedTitle){$('welcomeName').textContent=personalizedTitle;}$('adminPeriodControls').classList.toggle('hidden',role!=='admin');$('adminNotificationTestPanel').classList.toggle('hidden',role!=='admin');$('minsalInfo').classList.toggle('hidden',role!=='minsal');$('minsalInfo').textContent=role==='minsal'?'Vista semanal. Solo puedes registrar la fecha de hoy dentro de la ventana de tu horario: 60 minutos antes y hasta 90 minutos después de la entrada.':'Recuperación automática: al iniciar sesión revisa el día anterior y registra L/X pendientes. El supervisor también cierra el día actual después de las 7:00 p. m.';$('addEmployee').classList.toggle('hidden',role!=='admin');$('tabReport').classList.toggle('hidden',role!=='admin');$('tabSchedules').classList.toggle('hidden',role!=='admin');$('tabGps').classList.toggle('hidden',role!=='admin');$('mainNav').classList.toggle('grid-cols-4',role==='admin');$('mainNav').classList.toggle('grid-cols-2',role==='supervisor');$('mainNav').classList.toggle('grid-cols-1',role==='minsal');$('reportView').classList.add('hidden');$('gpsView').classList.add('hidden');$('scheduleManagerView').classList.add('hidden');$('attendanceView').classList.remove('hidden');startListeners();
 if(role==='minsal'){
  // Solicitud puntual al iniciar sesión; no activa seguimiento continuo.
  getCurrentGpsPosition().then(pos=>{
