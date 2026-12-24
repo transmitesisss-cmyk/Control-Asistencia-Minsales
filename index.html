@@ -226,6 +226,158 @@ header nav button.bg-indigo-600,#tabAttendance.bg-indigo-600{background:linear-g
 }
 </style>
 
+
+<style id="liquid-glass-xmas-redesign">
+/* LIQUID GLASS CHRISTMAS — rediseño visual sin alterar la lógica de asistencia */
+:root{
+ --xg-green:#087443;--xg-deep:#063b2b;--xg-red:#b91c1c;--xg-gold:#eabf55;
+ --xg-glass:rgba(255,255,255,.66);--xg-stroke:rgba(255,255,255,.78);
+ --xg-shadow:0 18px 55px rgba(5,45,32,.13),inset 0 1px 0 rgba(255,255,255,.9)
+}
+html{scroll-behavior:smooth}
+body{
+ color:#102c23!important;
+ background:
+  radial-gradient(ellipse at 4% 4%,rgba(34,197,94,.19),transparent 30%),
+  radial-gradient(ellipse at 96% 7%,rgba(239,68,68,.14),transparent 27%),
+  radial-gradient(ellipse at 50% 100%,rgba(234,191,85,.13),transparent 35%),
+  linear-gradient(145deg,#eef8f1 0%,#f7fbf8 48%,#fff7f2 100%)!important;
+ background-attachment:fixed!important
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.24;
+ background-image:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 65%,#fff 0 1px,transparent 2px);
+ background-size:48px 48px,67px 67px;animation:glassGlitter 14s linear infinite
+}
+#app,main,header,#login{position:relative}
+#app{z-index:1}
+header{
+ background:rgba(255,255,255,.62)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(180%)!important;
+ backdrop-filter:blur(24px) saturate(180%)!important;
+ border-bottom:1px solid rgba(255,255,255,.8)!important;
+ box-shadow:0 12px 35px rgba(6,59,43,.09)!important
+}
+header:before{height:4px!important;background:linear-gradient(90deg,#b91c1c,#eabf55,#16834c,#eabf55,#b91c1c)!important}
+header>div:first-child{padding-top:17px!important}
+header .rounded-xl.bg-indigo-600,header span.bg-indigo-600{
+ background:linear-gradient(145deg,#0b8750,#064c35)!important;
+ box-shadow:0 8px 20px rgba(8,116,67,.25),inset 0 1px 0 #ffffff66
+}
+header nav{padding-top:3px}
+header nav button{
+ border:1px solid rgba(255,255,255,.8)!important;
+ background:rgba(255,255,255,.56)!important;color:#315448!important;
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ box-shadow:0 5px 15px rgba(6,59,43,.05)!important;
+ border-radius:15px!important
+}
+header nav button.bg-indigo-600,#tabAttendance.bg-indigo-600{
+ color:white!important;background:linear-gradient(135deg,#087443,#0c9a5c)!important;
+ border-color:#ffffff80!important;box-shadow:0 8px 20px #08744335,inset 0 1px 0 #ffffff55!important
+}
+main{z-index:1}
+.card{
+ background:var(--xg-glass)!important;border:1px solid var(--xg-stroke)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+ backdrop-filter:blur(22px) saturate(160%)!important;
+ border-radius:26px!important;box-shadow:var(--xg-shadow)!important;
+ transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s!important
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 22px 60px #063b2b1c,inset 0 1px 0 #fff!important;border-color:#fff!important}
+#attendanceView>.card:first-child{
+ background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(236,253,245,.62))!important;
+ border-color:#fff!important;position:relative;overflow:hidden
+}
+#attendanceView>.card:first-child:after{
+ content:"✦";position:absolute;right:20px;top:14px;color:#d6a83e;
+ font-size:23px;text-shadow:0 0 16px #eabf5580;animation:goldTwinkle 2.2s ease-in-out infinite
+}
+.xmas-greeting{
+ border:1px solid #ffffffd9!important;border-radius:20px!important;
+ background:linear-gradient(110deg,rgba(220,252,231,.76),rgba(255,255,255,.78),rgba(254,226,226,.72))!important;
+ -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+ box-shadow:0 12px 32px #14532d12,inset 0 1px 0 #fff!important;
+ padding:13px 16px!important;position:relative;overflow:hidden
+}
+.xmas-greeting:after{content:"";position:absolute;top:-80%;left:-35%;width:25%;height:260%;background:linear-gradient(90deg,transparent,#ffffffa8,transparent);transform:rotate(22deg);animation:glassSweep 5.5s ease-in-out infinite}
+.xmas-greeting .lights{color:#b91c1c!important;text-shadow:0 0 10px #facc15}
+#minsalInfo,#minsalEmployeeChooser{
+ background:rgba(236,253,245,.7)!important;border:1px solid #ffffff!important;
+ -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+ box-shadow:0 10px 28px #08744312!important;border-radius:20px!important
+}
+#employeeList>.card{background:rgba(255,255,255,.67)!important}
+#employeeList .daycell{border:1px solid #ffffffa8!important;box-shadow:0 4px 12px #063b2b0a;transition:all .22s cubic-bezier(.2,.8,.2,1)!important}
+#employeeList .daycell:not(:disabled):hover{transform:translateY(-3px) scale(1.045)!important;box-shadow:0 10px 20px #08744325!important}
+button:not(:disabled){transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s,box-shadow .22s!important}
+button:not(:disabled):hover{filter:brightness(1.04);transform:translateY(-2px)}
+button:not(:disabled):active{transform:scale(.96)}
+#pwaInstall,#pwaInstallHeader,#loginBtn,#confirmStatus,#saveEmployee,#saveEdit{
+ background:linear-gradient(135deg,#087443,#0c9a5c)!important;color:white!important;
+ border:1px solid #ffffff70!important;box-shadow:0 9px 22px #0874432c,inset 0 1px 0 #ffffff55!important
+}
+#logout{background:rgba(254,242,242,.8)!important;border:1px solid #fecaca!important}
+input,select,textarea{
+ background:rgba(255,255,255,.78)!important;border:1px solid rgba(148,163,184,.35)!important;
+ border-radius:15px!important;box-shadow:inset 0 1px 3px #0f172a08;
+ transition:border-color .2s,box-shadow .2s,background .2s
+}
+input:focus,select:focus,textarea:focus{background:#fff!important;border-color:#16a36a!important;box-shadow:0 0 0 4px #16a36a1c!important;outline:none!important}
+/* Todos los modales: cristal esmerilado, profundidad y entrada elástica */
+#statusModal,#whatsAppNoticeModal,#employeeModal,#editModal,#scheduleImportModal,#supervisorExitModal{
+ background:rgba(3,25,18,.58)!important;
+ -webkit-backdrop-filter:blur(13px) saturate(130%)!important;backdrop-filter:blur(13px) saturate(130%)!important;
+ animation:modalBackdrop .24s ease-out both
+}
+#statusModal>div,#whatsAppNoticeModal>div,#employeeModal>div,#editModal>div,#supervisorExitModal form,
+#scheduleImportModal>div{
+ background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(242,251,246,.84))!important;
+ border:1px solid rgba(255,255,255,.95)!important;border-radius:28px!important;
+ -webkit-backdrop-filter:blur(30px) saturate(180%)!important;backdrop-filter:blur(30px) saturate(180%)!important;
+ box-shadow:0 30px 90px rgba(0,0,0,.28),inset 0 1px 0 #fff!important;
+ animation:modalSpring .48s cubic-bezier(.16,1,.3,1) both!important;
+ overflow:hidden
+}
+#statusModal>div:before,#employeeModal>div:before,#editModal>div:before,#whatsAppNoticeModal>div:before{
+ content:"";display:block;height:5px;margin:-20px -20px 17px;
+ background:linear-gradient(90deg,#b91c1c,#eabf55,#16834c,#eabf55,#b91c1c)
+}
+#statusTitle,#employeeModalTitle,#editModal h3,#whatsAppNoticeModal h3{color:#064c35;letter-spacing:-.025em}
+#statusSubtitle,#editSubtitle{color:#587166!important}
+#statusOptions button,#editOptions button{
+ border-radius:17px!important;border:1px solid #d5e8dc!important;
+ box-shadow:0 5px 15px #063b2b0b!important;transition:all .22s!important
+}
+#statusOptions button:hover,#editOptions button:hover{transform:translateY(-3px) scale(1.02)!important;box-shadow:0 12px 22px #08744320!important}
+#toast{
+ background:rgba(5,48,34,.88)!important;border:1px solid #ffffff65!important;
+ -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+ border-radius:18px!important;box-shadow:0 14px 35px #031b12aa!important
+}
+#scheduleImportModal>div{overflow:hidden}
+#scheduleImportModal>div>div:first-child{background:linear-gradient(120deg,#075b3a,#0b8a53,#b91c1c)!important}
+#monthlyScheduleTable th{background:rgba(220,252,231,.78)!important}
+#monthlyScheduleTable tbody tr:hover{background:rgba(254,242,242,.7)!important}
+@keyframes modalBackdrop{from{opacity:0}to{opacity:1}}
+@keyframes modalSpring{0%{opacity:0;transform:translateY(32px) scale(.91);filter:blur(8px)}70%{opacity:1;transform:translateY(-3px) scale(1.012);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes glassSweep{0%,65%{left:-40%;opacity:0}75%{opacity:.9}100%{left:130%;opacity:0}}
+@keyframes goldTwinkle{0%,100%{opacity:.45;transform:rotate(0) scale(.8)}50%{opacity:1;transform:rotate(18deg) scale(1.18)}}
+@keyframes glassGlitter{from{background-position:0 0,0 0}to{background-position:48px 48px,-67px 67px}}
+@media(max-width:640px){
+ main{padding-left:12px!important;padding-right:12px!important}
+ .card{border-radius:22px!important}
+ #statusModal,#employeeModal,#editModal,#whatsAppNoticeModal{padding:13px!important}
+ #statusModal>div,#employeeModal>div,#editModal>div,#whatsAppNoticeModal>div{border-radius:24px!important;padding:18px!important}
+ header nav{gap:5px!important}
+ header nav button{font-size:11px!important;padding-left:5px!important;padding-right:5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:before,.xmas-greeting:after,#attendanceView>.card:first-child:after{animation:none!important}
+ #statusModal>div,#employeeModal>div,#editModal>div,#whatsAppNoticeModal>div{animation:none!important}
+}
+</style>
+
 </head>
 
 <div id="xmasLights" aria-hidden="true"></div>
