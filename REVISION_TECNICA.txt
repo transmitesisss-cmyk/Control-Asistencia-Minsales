@@ -1,0 +1,23 @@
+REVISION Y MEJORAS — CONTROL DE ASISTENCIA MENSALES
+
+Cambios aplicados
+- Se consolidó la capa visual Liquid Glass en azul profundo, azul eléctrico y reflejos plateados, evitando que los estilos navideños verdes anteriores se impusieran sobre el tema azul.
+- Se mejoró la legibilidad de tarjetas, navegación, formularios, modales, tabla de horarios y estados de asistencia en pantallas oscuras.
+- Se reforzó el foco visible para teclado y se respetó prefers-reduced-motion.
+- Se mejoró la jerarquía visual móvil y el comportamiento de navegación horizontal.
+- Se mantuvieron las animaciones navideñas existentes (nieve, luces y destellos) y se armonizaron con el nuevo tema.
+- Se corrigió la temporización de los avisos toast para que un mensaje nuevo no sea ocultado por el temporizador de uno anterior.
+- Se actualizó el nombre de caché del service worker para forzar la renovación de la versión publicada.
+- Se actualizaron los colores del manifiesto PWA.
+
+Comprobaciones realizadas
+- Sintaxis de los scripts JavaScript inline: validada con Node.js.
+- IDs HTML duplicados: ninguno.
+- Referencias directas $('id') sin elemento correspondiente: ninguna.
+- Integridad del ZIP: validada.
+
+Limitaciones importantes
+- No se ejecutó una sesión real de Firebase Authentication/Firestore ni una prueba GPS real porque requieren las cuentas, reglas publicadas, permisos y dispositivos del entorno del usuario.
+- No se modificaron las reglas de Firestore: endurecer o relajar reglas sin validar los UID, documentos y flujos reales podría bloquear marcaciones o exponer datos.
+- El archivo LEEME_PERMISOS.txt ya advierte que la selección del empleado MINSAL guardada en localStorage no constituye una restricción de seguridad verificable por Firestore. Para aplicar aislamiento real por empleado hace falta un vínculo UID-empleado validado en reglas o backend.
+- Antes de desplegar, probar inicio de sesión de cada rol, lectura y escritura de marcaciones, horarios, reportes, importador, cierre automático y GPS en un dispositivo real.
