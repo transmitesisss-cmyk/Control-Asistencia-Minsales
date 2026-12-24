@@ -577,7 +577,7 @@ html,body{min-height:100%;margin:0}
  padding:max(22px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))!important;
  opacity:1;visibility:visible;pointer-events:auto;
 }
-#welcomeSplash.opacity-0{opacity:0!important;pointer-events:none!important}
+#welcomeSplash.opacity-0{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #welcomeSplash>.welcome-glass{
  display:block!important;position:relative!important;z-index:2!important;
  width:min(100%,390px)!important;max-width:390px!important;box-sizing:border-box!important;
@@ -1788,16 +1788,23 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 </script>
 
 <script id="auth-loading-failsafe">
-window.setTimeout(()=>{
- const login=document.getElementById('login');
- const splash=document.getElementById('welcomeSplash');
- if(login&&login.classList.contains('auth-pending')){
-  login.classList.remove('auth-pending');
-  const err=document.getElementById('loginError');
-  if(err&&!err.textContent){err.textContent='La conexión está tardando más de lo esperado. Puedes iniciar sesión; si ya tenías una sesión activa, espera unos segundos o recarga la página.';err.classList.remove('hidden');}
- }
- if(splash){splash.classList.add('opacity-0');window.setTimeout(()=>splash.remove(),650);}
-},7000);
+/* La bienvenida es decorativa: nunca debe bloquear el acceso a la aplicación. */
+(function(){
+ const dismissWelcome=()=>{
+  const splash=document.getElementById('welcomeSplash');
+  if(!splash)return;
+  splash.classList.add('opacity-0');
+  window.setTimeout(()=>{if(splash.isConnected)splash.remove();},700);
+ };
+ // Cierra la animación aunque Firebase tarde o falle al inicializar.
+ window.setTimeout(dismissWelcome,3200);
+ // Si Firebase todavía no ha resuelto el estado, permite al usuario acceder al formulario.
+ window.setTimeout(()=>{
+  const login=document.getElementById('login');
+  if(login&&login.classList.contains('auth-pending'))login.classList.remove('auth-pending');
+  dismissWelcome();
+ },5200);
+})();
 </script>
 
 </body></html>
