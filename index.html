@@ -226,6 +226,196 @@ header nav button.bg-indigo-600,#tabAttendance.bg-indigo-600{background:linear-g
 }
 </style>
 
+
+
+<style id="visual-refresh-premium">
+/* Refresh visual premium: únicamente presentación, sin modificar lógica ni controles */
+:root{
+ --brand:#087443;--brand2:#0b9b5b;--ink:#14251d;--muted:#64756b;
+ --line:#dce9e0;--surface:#ffffff;--page:#f3f7f3;
+ --gold:#c89b3c;--red:#b93838;
+}
+body{
+ color:var(--ink);
+ background:
+ radial-gradient(ellipse at 0% 0%,rgba(16,185,129,.13),transparent 33%),
+ radial-gradient(ellipse at 100% 8%,rgba(220,38,38,.07),transparent 27%),
+ linear-gradient(180deg,#f8fbf8 0%,#eef4ef 100%);
+ letter-spacing:-.012em;
+}
+body:after{opacity:.18}
+header{
+ background:rgba(255,255,255,.86)!important;
+ border-bottom:1px solid rgba(16,94,57,.13)!important;
+ box-shadow:0 12px 36px rgba(20,55,37,.08);
+ backdrop-filter:blur(22px) saturate(150%);
+}
+header:before{height:4px;background:linear-gradient(90deg,#b83232 0%,#d4a640 24%,#087443 50%,#d4a640 76%,#b83232 100%)}
+header>div:first-child{min-height:72px;padding-top:17px!important;padding-bottom:13px!important}
+header>div:first-child .rounded-xl.bg-indigo-600{
+ background:linear-gradient(145deg,#075b39,#10a466)!important;
+ border:1px solid rgba(255,255,255,.5);
+ box-shadow:0 7px 18px rgba(8,116,67,.24);
+ border-radius:15px!important;
+}
+#roleLabel{font-weight:600;color:#708176}
+#sync{border:1px solid #f1dca8;background:#fff9e9!important;color:#8a6416!important}
+header nav{padding-bottom:12px}
+header nav button{
+ border:1px solid #e0e9e2!important;
+ background:rgba(246,250,247,.92)!important;
+ color:#526459!important;
+ border-radius:13px!important;
+ font-weight:750!important;
+ box-shadow:0 2px 7px rgba(20,55,37,.04);
+}
+header nav button.bg-indigo-600,#tabAttendance.bg-indigo-600{
+ color:white!important;
+ background:linear-gradient(135deg,#075b39,#0b9b5b)!important;
+ border-color:#087443!important;
+ box-shadow:0 7px 17px rgba(8,116,67,.22)!important;
+}
+main{padding-top:25px!important}
+.xmas-greeting{
+ position:relative;overflow:hidden;
+ border:1px solid #e8d8ae;
+ background:linear-gradient(105deg,#fffaf0 0%,#fff 46%,#f0faf3 100%);
+ color:#315b40;
+ border-radius:18px;padding:13px 16px;
+ box-shadow:0 7px 22px rgba(115,87,34,.07);
+}
+.xmas-greeting:after{
+ content:"";position:absolute;right:-22px;top:-35px;width:110px;height:110px;
+ border:1px solid rgba(200,155,60,.22);border-radius:50%;
+ box-shadow:0 0 0 12px rgba(200,155,60,.05),0 0 0 25px rgba(200,155,60,.035);
+ pointer-events:none;
+}
+.card{
+ background:rgba(255,255,255,.92)!important;
+ border:1px solid rgba(205,222,210,.9)!important;
+ border-radius:22px!important;
+ box-shadow:0 8px 26px rgba(28,61,40,.055),0 1px 3px rgba(28,61,40,.035)!important;
+}
+.card:hover{border-color:#c5ddcc!important;box-shadow:0 14px 34px rgba(28,61,40,.09)!important}
+#attendanceView>.card:first-child{
+ background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(245,251,246,.96))!important;
+}
+#periodCaption{color:#748477;letter-spacing:.15em}
+#periodTitle{color:#173c29;font-size:clamp(19px,3vw,25px);letter-spacing:-.04em}
+#minsalInfo,#minsalEmployeeChooser{
+ background:linear-gradient(110deg,#eef9f1,#f7fcf8)!important;
+ border:1px solid #cde8d4!important;color:#17623d!important;
+ border-radius:16px!important;
+}
+#attendanceReminderPanel{border-radius:16px!important;border-color:#d7e9dc!important;background:#fbfefb!important}
+#employeeList>.card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(150deg,#fff 0%,#fcfefc 100%)!important;
+ border-radius:21px!important;
+}
+#employeeList>.card:before{
+ content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+ background:linear-gradient(180deg,#0a8b52,#d2a342 58%,#b83b3b);
+ opacity:.82;
+}
+#employeeList .daycell{
+ border-radius:12px!important;
+ border-color:#e1eae3!important;
+ background:linear-gradient(180deg,#fff,#f7faf7)!important;
+ color:#33483a;
+ font-weight:800;
+ box-shadow:0 2px 5px rgba(23,60,41,.04)!important;
+}
+#employeeList .daycell[class*="emerald"]{
+ background:linear-gradient(145deg,#dcfce7,#bbf7d0)!important;
+ color:#116339!important;border-color:#86d5a1!important;
+}
+#employeeList .daycell[class*="rose"]{
+ background:linear-gradient(145deg,#fff1f2,#ffe0e4)!important;
+ color:#a52b3c!important;border-color:#f4b7c0!important;
+}
+#employeeList .daycell[class*="sky"],#employeeList .daycell[class*="blue"]{
+ background:linear-gradient(145deg,#eaf5ff,#d9ebff)!important;
+ color:#245c91!important;border-color:#b7d5f1!important;
+}
+#employeeList .time-stamp{color:#718176}
+button{
+ border-radius:12px;
+ font-weight:700;
+}
+button.bg-indigo-600,button.bg-emerald-600,#pwaInstall,#pwaInstallHeader,#loginBtn{
+ background:linear-gradient(135deg,#087443,#0c9a5a)!important;
+ border-color:#087443!important;
+ box-shadow:0 5px 13px rgba(8,116,67,.16);
+}
+button.bg-indigo-50,button.bg-indigo-100{
+ background:#edf8f0!important;color:#17623d!important;border-color:#cce6d2!important;
+}
+button.bg-slate-100,#logout{
+ background:#f2f6f2!important;color:#4b5d50!important;border:1px solid #e0e9e1!important;
+}
+#logout{background:#fff1f1!important;color:#a33434!important;border-color:#f1d1d1!important}
+input,select,textarea{
+ background-color:#fff!important;border:1px solid #d9e5dc!important;
+ border-radius:12px!important;color:#233b2c!important;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#62ad7b!important;box-shadow:0 0 0 4px rgba(16,145,78,.11)!important;
+}
+#login{
+ background:
+ radial-gradient(circle at 15% 18%,rgba(134,239,172,.55),transparent 34%),
+ radial-gradient(circle at 88% 78%,rgba(252,165,165,.34),transparent 32%),
+ linear-gradient(145deg,#edf8f0,#fffaf0)!important;
+}
+#login .card{
+ border:1px solid rgba(255,255,255,.9)!important;
+ border-radius:30px!important;
+ background:rgba(255,255,255,.84)!important;
+ box-shadow:0 28px 90px rgba(23,75,45,.16)!important;
+ backdrop-filter:blur(22px) saturate(150%);
+}
+#login .card>div:first-child{
+ background:linear-gradient(145deg,#075b39,#0da363)!important;
+ border-radius:19px!important;
+ box-shadow:0 10px 24px rgba(8,116,67,.25)!important;
+}
+#login h1{color:#163b28;letter-spacing:-.04em}
+#login p{color:#718176}
+#toast{
+ border:1px solid #d4e6d8!important;border-radius:16px!important;
+ box-shadow:0 16px 42px rgba(20,55,37,.18)!important;
+}
+#statusModal>div,#employeeModal>div,#editModal>div,#supervisorExitModal form{
+ border:1px solid #dce9df!important;border-radius:25px!important;
+ box-shadow:0 28px 90px rgba(15,45,27,.24)!important;
+}
+#reportView .bg-gradient-to-r{
+ background:linear-gradient(120deg,#075b39,#0b8751 58%,#c08c32)!important;
+}
+#monthlyScheduleTable th{background:#edf7ef!important;color:#315a3e}
+#monthlyScheduleTable tbody tr:hover{background:#f3faf4!important}
+#scheduleManagerView .card,#reportView .card,#gpsView .card{border-radius:22px!important}
+#addEmployee{border-color:#9bcbaa!important;background:#f5fbf6!important;color:#17623d!important}
+#xmasLights{opacity:.82}
+@media(min-width:768px){
+ main{max-width:1120px!important}
+ #attendanceView{gap:22px}
+ #employeeList{gap:20px}
+}
+@media(max-width:640px){
+ header>div:first-child{min-height:64px}
+ main{padding-top:16px!important}
+ .xmas-greeting{font-size:11px;padding:11px 9px}
+ #employeeList>.card{border-radius:18px!important}
+ #employeeList .daycell{min-height:49px}
+}
+@media(prefers-reduced-motion:reduce){
+ body:after{animation:none!important}
+ .card,button,#employeeList>.card{animation:none!important;transition:none!important}
+}
+</style>
+
 </head>
 
 <div id="xmasLights" aria-hidden="true"></div>
