@@ -335,6 +335,58 @@ input:focus,select:focus,textarea:focus{background:#fff!important;border-color:#
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 
+
+<style id="premium-loading-animation">
+#welcomeSplash{
+ overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse at 50% 18%,rgba(21,128,75,.55),transparent 42%),radial-gradient(ellipse at 12% 88%,rgba(185,28,28,.32),transparent 35%),linear-gradient(145deg,#031b13 0%,#073d2b 48%,#041b14 100%)!important;
+ opacity:1;transition:opacity .65s cubic-bezier(.4,0,.2,1)!important
+}
+#welcomeSplash:before{content:"";position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from 0deg,transparent,rgba(234,191,85,.08),transparent,rgba(16,185,129,.13),transparent);animation:loadingAurora 18s linear infinite}
+#welcomeSplash:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),radial-gradient(1px 1px at 80px 110px,#eabf55 99%,transparent),radial-gradient(2px 2px at 150px 60px,#fff 99%,transparent);background-size:190px 160px;animation:loadingSnow 12s linear infinite}
+.welcome-glass{
+ position:relative;padding:34px 27px 28px;border-radius:34px;
+ background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055))!important;
+ border:1px solid rgba(255,255,255,.28);box-shadow:0 35px 100px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.4);
+ -webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);
+ animation:loadingCardIn .9s cubic-bezier(.16,1,.3,1) both
+}
+.welcome-glass:before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,#f5d477,transparent);box-shadow:0 0 18px #eabf55}
+.welcome-brandline{font-size:9px;letter-spacing:.2em;font-weight:900;color:#f5d477;margin-bottom:25px}
+.welcome-brandline span{padding:0 5px}
+.welcome-emblem{
+ position:relative!important;color:#fff;
+ background:linear-gradient(145deg,rgba(16,185,129,.32),rgba(255,255,255,.11))!important;
+ border:1px solid rgba(255,255,255,.38)!important;
+ box-shadow:0 0 0 9px rgba(255,255,255,.035),0 0 42px rgba(234,191,85,.23),inset 0 2px 12px rgba(255,255,255,.18)!important;
+ animation:emblemFloat 3s ease-in-out infinite
+}
+.welcome-emblem:after{content:"";position:absolute;inset:-12px;border:1px solid rgba(234,191,85,.35);border-radius:36px;animation:emblemOrbit 5s linear infinite}
+.welcome-loader-track{height:6px;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.16);box-shadow:inset 0 2px 4px #00190f66}
+.welcome-loader-track span{display:block;width:38%;height:100%;border-radius:20px;background:linear-gradient(90deg,#d8a93d,#fff1ad,#0fc879);box-shadow:0 0 14px #eabf55;animation:loadingProgress 1.65s ease-in-out infinite}
+.welcome-loading-label{animation:loadingPulse 1.5s ease-in-out infinite}
+.welcome-loading-dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
+.welcome-loading-dots i{width:5px;height:5px;border-radius:50%;background:#e8c66d;animation:loadingDot 1s ease-in-out infinite}
+.welcome-loading-dots i:nth-child(2){animation-delay:.16s}.welcome-loading-dots i:nth-child(3){animation-delay:.32s}
+.welcome-orbit{position:absolute;inset:0;pointer-events:none;color:#f4d477}
+.welcome-orbit span{position:absolute;font-size:18px;opacity:.55;animation:orbitTwinkle 3s ease-in-out infinite}
+.welcome-orbit span:nth-child(1){top:15%;left:15%}.welcome-orbit span:nth-child(2){top:24%;right:13%;animation-delay:.7s}
+.welcome-orbit span:nth-child(3){bottom:17%;left:12%;animation-delay:1.3s}.welcome-orbit span:nth-child(4){bottom:13%;right:16%;animation-delay:1.9s}
+@keyframes loadingAurora{to{transform:rotate(360deg)}}
+@keyframes loadingSnow{to{background-position:0 160px,0 160px,0 160px}}
+@keyframes loadingCardIn{from{opacity:0;transform:translateY(35px) scale(.92);filter:blur(9px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes emblemFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes emblemOrbit{to{transform:rotate(360deg)}}
+@keyframes loadingProgress{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
+@keyframes loadingPulse{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes loadingDot{0%,80%,100%{transform:translateY(0);opacity:.45}40%{transform:translateY(-5px);opacity:1}}
+@keyframes orbitTwinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+/* Estados de carga dentro de las secciones */
+#employeeList:has(.text-slate-500){min-height:110px}
+#employeeList>.card:has(.animate-pulse){background:rgba(255,255,255,.55)!important}
+@media(prefers-reduced-motion:reduce){#welcomeSplash:before,#welcomeSplash:after,.welcome-glass,.welcome-emblem,.welcome-emblem:after,.welcome-loader-track span,.welcome-loading-label,.welcome-loading-dots i,.welcome-orbit span{animation:none!important}}
+</style>
+
 </head>
 
 <div id="xmasLights" aria-hidden="true"></div>
@@ -499,13 +551,18 @@ input:focus,select:focus,textarea:focus{background:#fff!important;border-color:#
   </div>
  </div>
 </div>
-<div id="scheduleModal" class="hidden fixed inset-0 z-40 grid place-items-center bg-slate-950/50 p-4"><div class="card w-full max-w-sm p-5"><h3 class="font-extrabold">Configurar horario</h3><p id="scheduleSubtitle" class="mt-1 text-sm text-slate-500"></p><label class="mt-4 flex items-center gap-2 text-sm font-semibold"><input id="scheduleOff" type="checkbox" class="h-4 w-4"> Día libre</label><div id="scheduleTimes" class="mt-3 grid grid-cols-2 gap-3"><label class="text-xs font-bold text-slate-600">Entrada<input id="scheduleStart" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">Salida<input id="scheduleEnd" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label></div><p class="mt-3 text-[11px] text-slate-500">La ventana de marcación será desde 60 minutos antes hasta 1 hora y 30 minutos después de la hora de entrada. Después de 5 minutos se mostrará una advertencia de marcación tardía.</p><div class="mt-4 flex gap-2"><button id="cancelSchedule" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="saveSchedule" class="flex-1 rounded-xl bg-indigo-600 p-3 font-bold text-white">Guardar horario</button></div></div></div><div id="supervisorExitModal" class="hidden fixed inset-0 z-[80] grid place-items-center bg-slate-950/70 p-4"><form id="supervisorExitForm" class="card w-full max-w-sm p-5"><div class="mb-2 grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-xl">🔒</div><h3 class="font-extrabold">Proteger sesión del supervisor</h3><p class="mt-1 text-sm text-slate-500">Para cerrar la sesión del supervisor debes confirmar su contraseña.</p><label for="supervisorExitPassword" class="mt-4 block text-xs font-bold text-slate-600">Contraseña del supervisor</label><input id="supervisorExitPassword" type="password" required autocomplete="current-password" class="mt-1 w-full rounded-xl border border-slate-300 p-3" placeholder="Introduce la contraseña"><p id="supervisorExitError" class="mt-2 hidden text-sm text-rose-600"></p><div class="mt-4 flex gap-2"><button type="button" id="cancelSupervisorExit" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="confirmSupervisorExit" class="flex-1 rounded-xl bg-rose-600 p-3 font-bold text-white">Confirmar salida</button></div></form></div><div id="welcomeSplash" class="fixed inset-0 z-[200] flex items-center justify-center bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 p-6 text-center text-white transition-opacity duration-500">
- <div class="max-w-sm">
-  <div id="welcomeCelestial" class="celestial mx-auto mb-6 grid h-24 w-24 place-items-center rounded-3xl border border-white/20 bg-white/10 text-5xl shadow-2xl" aria-hidden="true">☀️</div>
-  <p class="text-xs font-bold uppercase tracking-[0.25em] text-indigo-200">Control de Asistencia Minsales</p>
-  <h1 id="welcomeGreeting" class="mt-4 text-3xl font-extrabold">Buenos días</h1>
-  <p id="welcomeName" class="mt-2 text-xl font-semibold text-indigo-100"></p>
-  <p class="mt-6 text-xs text-slate-300">Preparando tu espacio de trabajo…</p>
+<div id="scheduleModal" class="hidden fixed inset-0 z-40 grid place-items-center bg-slate-950/50 p-4"><div class="card w-full max-w-sm p-5"><h3 class="font-extrabold">Configurar horario</h3><p id="scheduleSubtitle" class="mt-1 text-sm text-slate-500"></p><label class="mt-4 flex items-center gap-2 text-sm font-semibold"><input id="scheduleOff" type="checkbox" class="h-4 w-4"> Día libre</label><div id="scheduleTimes" class="mt-3 grid grid-cols-2 gap-3"><label class="text-xs font-bold text-slate-600">Entrada<input id="scheduleStart" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label><label class="text-xs font-bold text-slate-600">Salida<input id="scheduleEnd" type="time" class="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></label></div><p class="mt-3 text-[11px] text-slate-500">La ventana de marcación será desde 60 minutos antes hasta 1 hora y 30 minutos después de la hora de entrada. Después de 5 minutos se mostrará una advertencia de marcación tardía.</p><div class="mt-4 flex gap-2"><button id="cancelSchedule" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="saveSchedule" class="flex-1 rounded-xl bg-indigo-600 p-3 font-bold text-white">Guardar horario</button></div></div></div><div id="supervisorExitModal" class="hidden fixed inset-0 z-[80] grid place-items-center bg-slate-950/70 p-4"><form id="supervisorExitForm" class="card w-full max-w-sm p-5"><div class="mb-2 grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-xl">🔒</div><h3 class="font-extrabold">Proteger sesión del supervisor</h3><p class="mt-1 text-sm text-slate-500">Para cerrar la sesión del supervisor debes confirmar su contraseña.</p><label for="supervisorExitPassword" class="mt-4 block text-xs font-bold text-slate-600">Contraseña del supervisor</label><input id="supervisorExitPassword" type="password" required autocomplete="current-password" class="mt-1 w-full rounded-xl border border-slate-300 p-3" placeholder="Introduce la contraseña"><p id="supervisorExitError" class="mt-2 hidden text-sm text-rose-600"></p><div class="mt-4 flex gap-2"><button type="button" id="cancelSupervisorExit" class="flex-1 rounded-xl bg-slate-100 p-3 font-bold">Cancelar</button><button id="confirmSupervisorExit" class="flex-1 rounded-xl bg-rose-600 p-3 font-bold text-white">Confirmar salida</button></div></form></div><div id="welcomeSplash" class="fixed inset-0 z-[200] flex items-center justify-center p-6 text-center text-white">
+ <div class="welcome-orbit" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span><span>✧</span></div>
+ <div class="welcome-glass w-full max-w-sm">
+  <div class="welcome-brandline"><span>✦</span> EXPERIENCIA NAVIDEÑA <span>✦</span></div>
+  <div id="welcomeCelestial" class="celestial welcome-emblem mx-auto mb-5 grid h-24 w-24 place-items-center rounded-[30px] text-5xl" aria-hidden="true">🎄</div>
+  <p class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-100">Control de Asistencia Minsales</p>
+  <h1 id="welcomeGreeting" class="mt-3 text-3xl font-extrabold">Buenos días</h1>
+  <p id="welcomeName" class="mt-2 text-lg font-semibold text-emerald-50"></p>
+  <div class="welcome-loader mt-8" role="progressbar" aria-label="Preparando aplicación"><div class="welcome-loader-track"><span></span></div></div>
+  <p class="welcome-loading-label mt-4 text-xs font-semibold tracking-wide text-emerald-100">Preparando tu espacio de trabajo</p>
+  <div class="welcome-loading-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="mt-6 text-[10px] font-medium tracking-[.18em] text-white/50">QUE TENGAS UNA EXCELENTE JORNADA</p>
  </div>
 </div>
 <div id="toast" class="fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xl"></div>
