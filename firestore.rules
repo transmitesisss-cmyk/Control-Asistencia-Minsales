@@ -83,7 +83,9 @@ service cloud.firestore {
         'geoLng',
         'geoAccuracy',
         'geoDistanceMeters',
-        'geoVerifiedAt'
+        'geoVerifiedAt',
+        'late',
+        'lateMinutes'
       ])
 
       && request.resource.data.date is string
@@ -97,6 +99,18 @@ service cloud.firestore {
 
       && request.resource.data.status in ['✓','L','X','I','P']
       && request.resource.data.locked == true
+      && (
+        !request.resource.data.keys().hasAny(['late'])
+        || request.resource.data.late is bool
+      )
+      && (
+        !request.resource.data.keys().hasAny(['lateMinutes'])
+        || (
+          request.resource.data.lateMinutes is int
+          && request.resource.data.lateMinutes >= 0
+          && request.resource.data.lateMinutes <= 90
+        )
+      )
 
       && (
         isCreate
