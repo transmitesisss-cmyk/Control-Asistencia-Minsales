@@ -617,6 +617,13 @@ html,body{min-height:100%;margin:0}
 }
 </style>
 
+
+<style id="auth-session-gate">
+/* No mostrar el formulario mientras Firebase recupera una sesión persistente. */
+#login.auth-pending{visibility:hidden!important;pointer-events:none!important}
+#login:not(.auth-pending){visibility:visible!important}
+</style>
+
 </head>
 
 <div id="xmasLights" aria-hidden="true"></div>
@@ -648,7 +655,7 @@ html,body{min-height:100%;margin:0}
 </script>
 
 <body class="min-h-screen bg-slate-50 text-slate-800">
-<section id="login" class="fixed inset-0 z-50 grid place-items-center bg-slate-100 p-5"><div class="card w-full max-w-sm p-7">
+<section id="login" class="fixed inset-0 z-50 grid place-items-center bg-slate-100 p-5 auth-pending"><div class="card w-full max-w-sm p-7">
 <div class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-indigo-600 text-2xl font-extrabold text-white">M</div><h1 class="text-center text-xl font-extrabold">Control de Asistencia</h1><p class="mt-1 text-center text-sm text-slate-500">Minsales · Acceso autorizado</p>
 <form id="loginForm" class="mt-6 space-y-3"><input id="email" type="email" required autocomplete="username" placeholder="Correo electrónico" class="w-full rounded-xl border border-slate-300 p-3 text-sm"><input id="password" type="password" required autocomplete="current-password" placeholder="Contraseña" class="w-full rounded-xl border border-slate-300 p-3 text-sm"><p id="loginError" class="hidden whitespace-pre-line rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs leading-relaxed text-rose-700"></p><button id="loginBtn" class="btn w-full rounded-xl bg-indigo-600 p-3 font-bold text-white">Iniciar sesión</button></form><button id="pwaInstall" type="button" class="mt-3 w-full rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm font-bold text-indigo-700">↓ Descargar app</button></div></section>
 <div id="app" class="hidden min-h-screen">
@@ -805,6 +812,8 @@ const ROOT=['artifacts','mensales-asistencia-app','public','data'];
 const USERS={pv63hlYkYSRmXdM4ei9qgBhdWd83:'minsal',VGqx0YRg33T40eUCDQvfT19X4Bg1:'admin',omz3QCdEMBesfxYjUC53ZwuZBOQ2:'admin',JsiF4oXezGMRcGzdSNfji3JIBlU2:'supervisor'};
 const STATUS={'✓':{name:'Asistió',cls:'bg-emerald-100 text-emerald-800 border-emerald-300'},L:{name:'Libre',cls:'bg-sky-100 text-sky-800 border-sky-300'},X:{name:'Faltó',cls:'bg-rose-100 text-rose-800 border-rose-300'},I:{name:'Incapacidad',cls:'bg-violet-100 text-violet-800 border-violet-300'},P:{name:'Permiso',cls:'bg-amber-100 text-amber-800 border-amber-300'},'-':{name:'Pendiente',cls:'bg-slate-100 text-slate-500 border-slate-200'}};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+// Mantener la sesión iniciada entre recargas y aperturas del navegador.
+await setPersistence(auth,browserLocalPersistence);
 let user=null,role=null,employees=[],attendance={},schedules={},unsubEmp=null,unsubAtt=null,unsubSchedules=null,scheduleTarget=null,periodDate=new Date(),mode='week',selected=null,editTarget=null,selectedStatus=null,editingStatus=null,autoCloseBusy=false,autoCloseTimer=null,employeesLoaded=false,attendanceLoaded=false,schedulesLoaded=false;
 window.__scheduleImportBridge={
  get role(){return role},
@@ -1030,7 +1039,7 @@ function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden')
 }
 function showFirebaseError(err,context){console.error(`[${context}]`,err);toast(firebaseErrorInfo(err,context));}function setSync(s){$('sync').textContent=s;$('sync').className='rounded-full px-2 py-1 text-[10px] font-bold '+(s==='En vivo'?'bg-emerald-50 text-emerald-700':s==='Guardando'?'bg-indigo-50 text-indigo-700':'bg-rose-50 text-rose-700')}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;$('loginBtn').textContent='Verificando...';$('loginError').classList.add('hidden');try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(err){console.error('ERROR FIREBASE LOGIN:',err);$('loginError').textContent=firebaseErrorInfo(err,'No se pudo iniciar sesión');$('loginError').classList.remove('hidden')}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Iniciar sesión'}});
-onAuthStateChanged(auth,u=>{user=u;if(!u){if(unsubEmp)unsubEmp();if(unsubAtt)unsubAtt();if(autoCloseTimer){clearInterval(autoCloseTimer);autoCloseTimer=null;}$('app').classList.add('hidden');$('login').classList.remove('hidden');return}role=USERS[u.uid];if(!role){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('loginError').textContent='Acceso rechazado por la aplicación.\nCódigo: app/role-not-configured\nDetalle: la cuenta sí inició sesión en Firebase, pero su UID no aparece en el objeto USERS del HTML. No cambies la contraseña; verifica el UID y el rol configurado.';$('loginError').classList.remove('hidden');signOut(auth).catch(err=>console.error('No se pudo cerrar sesión sin rol:',err));return}$('login').classList.add('hidden');$('app').classList.remove('hidden');const accountEmail=String(u.email||'').trim().toLowerCase();
+onAuthStateChanged(auth,u=>{user=u;if(!u){$('login').classList.remove('auth-pending');if(unsubEmp)unsubEmp();if(unsubAtt)unsubAtt();if(autoCloseTimer){clearInterval(autoCloseTimer);autoCloseTimer=null;}$('app').classList.add('hidden');$('login').classList.remove('hidden');return}role=USERS[u.uid];if(!role){$('login').classList.remove('auth-pending');$('login').classList.remove('hidden');$('app').classList.add('hidden');$('loginError').textContent='Acceso rechazado por la aplicación.\nCódigo: app/role-not-configured\nDetalle: la cuenta sí inició sesión en Firebase, pero su UID no aparece en el objeto USERS del HTML. No cambies la contraseña; verifica el UID y el rol configurado.';$('loginError').classList.remove('hidden');signOut(auth).catch(err=>console.error('No se pudo cerrar sesión sin rol:',err));return}$('login').classList.remove('auth-pending');$('login').classList.add('hidden');$('app').classList.remove('hidden');const accountEmail=String(u.email||'').trim().toLowerCase();
 const personalizedTitle=accountEmail==='carlosmarcenaro64@gmail.com'?'Señor Carlos':accountEmail==='krissia.rosa@isss.gob.sv'?'Jefa Krissia':'';
 $('roleLabel').textContent=personalizedTitle|| (role==='admin'?'Administración':role==='supervisor'?'Supervisor automático':'Acceso Minsales');
 if(personalizedTitle){$('welcomeName').textContent=personalizedTitle;}$('adminPeriodControls').classList.toggle('hidden',role!=='admin');$('adminNotificationTestPanel').classList.toggle('hidden',role!=='admin');$('minsalInfo').classList.toggle('hidden',role!=='minsal');$('minsalInfo').textContent=role==='minsal'?'Vista semanal. Solo puedes registrar la fecha de hoy dentro de la ventana de tu horario: 60 minutos antes y hasta 90 minutos después de la entrada.':'Recuperación automática: al iniciar sesión revisa el día anterior y registra L/X pendientes. El supervisor también cierra el día actual después de las 7:00 p. m.';$('addEmployee').classList.toggle('hidden',role!=='admin');$('tabReport').classList.toggle('hidden',role!=='admin');$('tabSchedules').classList.toggle('hidden',role!=='admin');$('tabGps').classList.toggle('hidden',role!=='admin');$('mainNav').classList.toggle('grid-cols-4',role==='admin');$('mainNav').classList.toggle('grid-cols-2',role==='supervisor');$('mainNav').classList.toggle('grid-cols-1',role==='minsal');$('reportView').classList.add('hidden');$('gpsView').classList.add('hidden');$('scheduleManagerView').classList.add('hidden');$('attendanceView').classList.remove('hidden');startListeners();
