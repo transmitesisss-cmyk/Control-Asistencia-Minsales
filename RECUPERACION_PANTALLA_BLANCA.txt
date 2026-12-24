@@ -1,0 +1,4 @@
+RECUPERACIÓN DE PANTALLA VACÍA
+La captura mostraba únicamente nieve: la capa de decoración se estaba dibujando, pero la capa de inicio de sesión no quedaba visible. Esta versión fuerza explícitamente la visibilidad, posición fija y prioridad visual del formulario de acceso, y mantiene la app visible después de autenticar.
+Se conserva el diseño Liquid Glass claro.
+Publicar todos los archivos de esta carpeta. Luego abrir la web y hacer Ctrl+Shift+R. Si se usa la PWA instalada, cerrarla por completo y abrirla otra vez para que se actualice el service worker.

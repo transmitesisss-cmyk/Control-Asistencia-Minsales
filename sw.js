@@ -1,4 +1,4 @@
-const CACHE_NAME = 'control-asistencia-lightglass-xmas-v6';
+const CACHE_NAME = 'control-asistencia-lightglass-recovery-v7';
 const APP_SHELL = [
   './',
   './index.html',
@@ -19,7 +19,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => (key.startsWith('control-asistencia-minsales-') || key.startsWith('control-asistencia-lightglass-') || key.startsWith('control-asistencia-liquid-')) && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => (key.startsWith('control-asistencia-minsales-') || key.startsWith('control-asistencia-lightglass-') || key.startsWith('control-asistencia-lightglass-recovery-') || key.startsWith('control-asistencia-liquid-')) && key !== CACHE_NAME).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
