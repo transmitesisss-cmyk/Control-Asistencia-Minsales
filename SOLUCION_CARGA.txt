@@ -1,0 +1,6 @@
+SOLUCIÓN DE CARGA Y TEMA CLARO
+- Hojas de estilo del tema reubicadas dentro de <head> para una carga HTML más robusta.
+- Caché PWA incrementada a v6 y limpieza de nombres de caché de versiones anteriores.
+- Aviso visible si falla un script o una promesa de inicialización; evita que un fallo silencioso parezca una pantalla vacía.
+- No se modificaron reglas de Firestore ni configuración de roles.
+Publicación: reemplazar los archivos del repositorio con el contenido de esta carpeta. Después, cerrar la pestaña instalada/PWA, abrir la URL en Chrome y hacer Ctrl+Shift+R. Si persiste, borrar los datos del sitio de GitHub Pages y volver a abrir.
