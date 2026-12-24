@@ -1695,4 +1695,198 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 </style>
 
+
+<style id="liquid-glass-contrast-repair">
+/* Corrección de contraste: elimina superficies blancas/grises heredadas */
+:root{color-scheme:dark}
+body,body>div,#app{background-color:#071522!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,rgba(21,145,234,.25),transparent 34%),radial-gradient(ellipse at 90% 12%,rgba(71,145,210,.16),transparent 30%),linear-gradient(145deg,#071522 0%,#0b1d30 52%,#071321 100%)!important;color:#edf7ff!important}
+#mainNav{background:rgba(10,31,52,.76)!important;border:1px solid rgba(164,213,247,.23)!important;border-radius:22px!important;padding:8px!important;box-shadow:0 14px 38px #0004,inset 0 1px #ffffff12!important;backdrop-filter:blur(26px) saturate(170%)!important;-webkit-backdrop-filter:blur(26px) saturate(170%)!important}
+#mainNav button{background:linear-gradient(145deg,rgba(30,62,91,.88),rgba(13,37,61,.9))!important;color:#d9eafa!important;border:1px solid rgba(175,218,247,.28)!important;border-radius:16px!important;box-shadow:inset 0 1px #ffffff12,0 5px 14px #0002!important;min-height:48px!important}
+#mainNav #tabAttendance,#mainNav #tabSchedules,#mainNav #tabReport,#mainNav #tabGps{color:#e6f4ff!important}
+#mainNav button.bg-indigo-600,#mainNav button.text-white{background:linear-gradient(135deg,#087dc6,#245fc0)!important;color:#fff!important;border-color:#8bd0ff88!important;box-shadow:0 8px 24px #087dc644,inset 0 1px #ffffff55!important}
+#mainNav button:hover{background:linear-gradient(135deg,#174e78,#15518a)!important;color:#fff!important;transform:translateY(-1px)}
+#mainNav button.bg-indigo-600:hover,#mainNav button.text-white:hover{background:linear-gradient(135deg,#1591ea,#286bd0)!important}
+#adminPeriodControls button,#adminPeriodControls select{background:rgba(19,48,74,.92)!important;color:#eaf6ff!important;border:1px solid #a8d8f34d!important;border-radius:13px!important}
+#adminPeriodControls #todayPeriod{background:linear-gradient(135deg,#0c75bd,#255cc0)!important;color:#fff!important}
+#adminNotificationTestPanel{background:linear-gradient(135deg,rgba(18,52,78,.92),rgba(9,32,54,.94))!important;border:1px solid rgba(149,209,245,.32)!important;border-radius:18px!important;color:#eaf6ff!important;box-shadow:inset 0 1px #ffffff12,0 12px 28px #0002!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important}
+#adminNotificationTestPanel p,#adminNotificationTestPanel .text-amber-800,#adminNotificationTestPanel .text-amber-900,#adminNotificationTestPanel .text-amber-950{color:#c5dced!important}
+#checkNotificationPermission{background:rgba(20,65,96,.9)!important;color:#eaf6ff!important;border:1px solid #8cc9ed66!important}
+#sendTestNotification{background:linear-gradient(135deg,#087dc6,#245fc0)!important;color:white!important;border:1px solid #8bd0ff66!important}
+#attendanceView>.card:first-child{background:linear-gradient(145deg,rgba(23,49,73,.82),rgba(10,29,49,.88))!important;border:1px solid rgba(174,218,245,.26)!important;color:#edf7ff!important;backdrop-filter:blur(24px) saturate(160%)!important;-webkit-backdrop-filter:blur(24px) saturate(160%)!important}
+main>.rounded-xl.border.border-amber-200.bg-amber-50{background:linear-gradient(135deg,rgba(22,55,80,.92),rgba(12,36,59,.94))!important;border:1px solid rgba(255,211,128,.32)!important;color:#f2e7cc!important;border-radius:17px!important;box-shadow:0 8px 22px #0002!important}
+main>.rounded-xl.border.border-amber-200.bg-amber-50 b{color:#ffd58a!important}
+#attendanceReminderPanel{background:rgba(14,47,73,.86)!important;border:1px solid #8cc9ed44!important;color:#eaf6ff!important}
+#attendanceReminderPanel p{color:#c5dced!important}
+#attendanceView .bg-emerald-100{background:#0b554c!important;color:#d9fff4!important}
+#attendanceView .bg-sky-100{background:#124b76!important;color:#e1f5ff!important}
+#attendanceView .bg-rose-100{background:#71334b!important;color:#ffe7ef!important}
+#attendanceView .bg-violet-100{background:#493b70!important;color:#f0eaff!important}
+#attendanceView .bg-amber-100{background:#684b20!important;color:#fff0cb!important}
+#attendanceView .bg-slate-100{background:#253e55!important;color:#d8eafa!important}
+#attendanceView .text-emerald-800,#attendanceView .text-sky-800,#attendanceView .text-rose-800,#attendanceView .text-violet-800,#attendanceView .text-amber-800,#attendanceView .text-slate-600{color:inherit!important}
+#attendanceView .rounded-lg{border:1px solid #ffffff1c!important}
+#minsalInfo{background:rgba(14,69,105,.55)!important;color:#dff3ff!important;border:1px solid #8bd0ff44!important}
+#minsalInfo *{color:inherit!important}
+#employeeList>.card{background:linear-gradient(145deg,rgba(22,49,73,.9),rgba(10,30,50,.92))!important;border:1px solid #a7d5f333!important;color:#eaf6ff!important}
+#employeeList .daycell{color:#eaf6ff!important;background:rgba(21,48,72,.9)!important;border-color:#a9d8f044!important}
+#employeeList .daycell[class*="emerald"]{background:linear-gradient(145deg,#075b50,#087b68)!important;color:#eafff9!important}
+#employeeList .daycell[class*="sky"]{background:linear-gradient(145deg,#124d7c,#176da8)!important;color:#eaf7ff!important}
+#employeeList .daycell[class*="rose"]{background:linear-gradient(145deg,#762c48,#a13a57)!important;color:#fff0f3!important}
+#employeeList .daycell[class*="violet"]{background:linear-gradient(145deg,#45356f,#654a9b)!important;color:#f4edff!important}
+#employeeList .daycell[class*="amber"]{background:linear-gradient(145deg,#76501c,#a16c20)!important;color:#fff7df!important}
+#employeeList .time-stamp,#employeeList .shift-stamp{color:#c2d7e8!important}
+main .bg-white,main .bg-white\/80,main .bg-slate-100{background:rgba(21,48,72,.88)!important;color:#eaf6ff!important}
+main .text-slate-900,main .text-slate-800,main .text-slate-700{color:#eaf6ff!important}
+main .text-slate-600,main .text-slate-500,main .text-slate-400{color:#b5cce0!important}
+input,select,textarea{background:rgba(8,27,46,.94)!important;color:#f2f8ff!important;border-color:#8fc9eb55!important}
+input::placeholder,textarea::placeholder{color:#91abc0!important}
+#monthlyScheduleTable th{background:#12334f!important;color:#eaf6ff!important}
+#monthlyScheduleTable td{background:rgba(13,36,58,.72)!important;color:#d9eafa!important;border-color:#ffffff18!important}
+#monthlyScheduleTable tbody tr:hover td{background:#174365!important}
+@media(max-width:640px){#mainNav{gap:5px!important;padding:6px!important}#mainNav button{font-size:12px!important;min-height:44px!important;padding:9px 3px!important}#adminPeriodControls button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){#mainNav button{transition:none!important}}
+</style>
+
+
+<style id="liquid-glass-light-winter">
+:root{
+ --ice-ink:#18344d;--ice-muted:#617b91;--ice-blue:#168bd2;
+ --ice-line:rgba(103,158,196,.28);--ice-surface:rgba(255,255,255,.70);
+}
+html{color-scheme:light}
+body{
+ color:var(--ice-ink)!important;
+ background:
+  radial-gradient(ellipse at 8% 5%,rgba(160,220,255,.68),transparent 34%),
+  radial-gradient(ellipse at 92% 12%,rgba(255,218,231,.52),transparent 32%),
+  radial-gradient(ellipse at 48% 100%,rgba(189,225,255,.55),transparent 42%),
+  linear-gradient(145deg,#eaf6ff 0%,#f5f8ff 48%,#e8f2fc 100%)!important;
+ background-attachment:fixed!important;
+}
+body:before{opacity:.12!important}
+body:after{opacity:.2!important}
+header,#app>header{
+ background:linear-gradient(110deg,rgba(255,255,255,.84),rgba(235,247,255,.76))!important;
+ border-bottom:1px solid rgba(105,160,198,.25)!important;
+ box-shadow:0 10px 35px rgba(63,111,145,.10),inset 0 1px #fff!important;
+ -webkit-backdrop-filter:blur(28px) saturate(170%)!important;
+ backdrop-filter:blur(28px) saturate(170%)!important;
+}
+header,header *{color:#193b58}
+header #roleLabel{color:#617b91!important}
+#sync{background:rgba(222,246,238,.88)!important;color:#16745a!important;border:1px solid #8fd5bd!important}
+#mainNav{
+ background:rgba(255,255,255,.62)!important;border:1px solid rgba(105,160,198,.30)!important;
+ border-radius:22px!important;padding:8px!important;
+ box-shadow:0 12px 32px rgba(53,100,135,.12),inset 0 1px #fff!important;
+ -webkit-backdrop-filter:blur(25px) saturate(175%)!important;backdrop-filter:blur(25px) saturate(175%)!important;
+}
+#mainNav button{
+ background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(220,238,250,.74))!important;
+ color:#34556f!important;border:1px solid rgba(110,161,194,.27)!important;
+ border-radius:16px!important;min-height:48px!important;
+ box-shadow:inset 0 1px #fff,0 5px 14px rgba(62,111,145,.08)!important;
+ transition:transform .22s ease,box-shadow .22s ease,background .22s ease!important;
+}
+#mainNav button:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(62,111,145,.14),inset 0 1px #fff!important}
+#mainNav button.bg-indigo-600,#mainNav button.text-white{
+ background:linear-gradient(135deg,#1598df,#3678d7)!important;color:#fff!important;
+ border-color:rgba(255,255,255,.7)!important;
+ box-shadow:0 8px 22px rgba(35,128,203,.28),inset 0 1px rgba(255,255,255,.48)!important;
+}
+main{color:var(--ice-ink)!important}
+main h1,main h2,main h3,main h4,main label{color:#1d405d!important}
+main p,.text-slate-500,.text-slate-600,.text-slate-400{color:var(--ice-muted)!important}
+.card,main>.card,#attendanceView>.card:first-child,#employeeList>.card{
+ background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(235,246,255,.66))!important;
+ border:1px solid rgba(116,168,201,.30)!important;border-radius:24px!important;
+ color:#24445f!important;
+ box-shadow:0 14px 36px rgba(64,111,144,.11),inset 0 1px rgba(255,255,255,.96)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important;
+}
+.card:hover,#employeeList>.card:hover{border-color:rgba(67,153,207,.42)!important;box-shadow:0 18px 42px rgba(64,111,144,.15),inset 0 1px #fff!important}
+main>.rounded-xl.border.border-amber-200.bg-amber-50{
+ background:linear-gradient(110deg,rgba(255,255,255,.82),rgba(255,248,232,.78))!important;
+ color:#73552b!important;border:1px solid rgba(226,190,122,.42)!important;
+ box-shadow:0 8px 22px rgba(113,91,51,.07)!important;
+}
+main>.rounded-xl.border.border-amber-200.bg-amber-50 b{color:#8a5a1d!important}
+#attendanceReminderPanel,#minsalInfo,#minsalEmployeeChooser{
+ background:linear-gradient(135deg,rgba(224,243,255,.86),rgba(255,255,255,.72))!important;
+ border:1px solid rgba(106,172,211,.32)!important;color:#315b78!important;
+}
+#minsalInfo *{color:inherit!important}
+#adminNotificationTestPanel{
+ background:linear-gradient(125deg,rgba(235,248,255,.92),rgba(255,255,255,.78))!important;
+ border:1px solid rgba(111,174,210,.36)!important;border-radius:19px!important;
+ color:#244963!important;box-shadow:0 12px 28px rgba(65,118,151,.10),inset 0 1px #fff!important;
+ -webkit-backdrop-filter:blur(22px) saturate(165%)!important;backdrop-filter:blur(22px) saturate(165%)!important;
+}
+#adminNotificationTestPanel p,#adminNotificationTestPanel .text-amber-800,#adminNotificationTestPanel .text-amber-900,#adminNotificationTestPanel .text-amber-950{color:#54738a!important}
+#checkNotificationPermission{background:rgba(255,255,255,.9)!important;color:#315a75!important;border:1px solid #a9cde2!important}
+#sendTestNotification,#enableReminders{background:linear-gradient(135deg,#168fd0,#3978d2)!important;color:#fff!important;box-shadow:0 7px 18px #2586c52b!important}
+#adminPeriodControls button,#adminPeriodControls select{
+ background:rgba(255,255,255,.82)!important;color:#31536e!important;border:1px solid #b7d0e1!important;
+}
+#adminPeriodControls #todayPeriod{background:linear-gradient(135deg,#e1f2ff,#dce9ff)!important;color:#205b9b!important}
+input,select,textarea{
+ background:rgba(255,255,255,.82)!important;color:#24445f!important;
+ border:1px solid rgba(112,159,190,.42)!important;border-radius:12px!important;
+ box-shadow:inset 0 1px 2px rgba(55,95,124,.04)!important;
+}
+input::placeholder,textarea::placeholder{color:#8aa2b5!important}
+input:focus,select:focus,textarea:focus{background:#fff!important;border-color:#58a9dc!important;box-shadow:0 0 0 4px rgba(48,150,211,.13)!important}
+option{background:#fff;color:#24445f}
+#employeeList .daycell{
+ background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(225,241,252,.9))!important;
+ color:#35536b!important;border:1px solid rgba(111,160,190,.35)!important;
+ box-shadow:inset 0 1px #fff,0 4px 12px rgba(60,105,137,.07)!important;
+}
+#employeeList .daycell[class*="emerald"]{background:linear-gradient(145deg,#c9f5e5,#9fe5d0)!important;color:#075b49!important;border-color:#83d4bc!important}
+#employeeList .daycell[class*="sky"]{background:linear-gradient(145deg,#d9f1ff,#b7e1fb)!important;color:#14547d!important;border-color:#91cdec!important}
+#employeeList .daycell[class*="rose"]{background:linear-gradient(145deg,#ffe1e9,#f7c3d0)!important;color:#8b2945!important;border-color:#e9a5b8!important}
+#employeeList .daycell[class*="violet"]{background:linear-gradient(145deg,#eee5ff,#d9cafa)!important;color:#554080!important;border-color:#c8b3ed!important}
+#employeeList .daycell[class*="amber"]{background:linear-gradient(145deg,#fff0ce,#f8dca2)!important;color:#80551a!important;border-color:#e8c47c!important}
+#employeeList .time-stamp,#employeeList .shift-stamp{color:#698398!important}
+#attendanceView .bg-emerald-100{background:#d2f7e9!important;color:#12654f!important}
+#attendanceView .bg-sky-100{background:#d9f1ff!important;color:#15577f!important}
+#attendanceView .bg-rose-100{background:#ffe1e9!important;color:#962f4c!important}
+#attendanceView .bg-violet-100{background:#eee5ff!important;color:#5d438a!important}
+#attendanceView .bg-amber-100{background:#fff0cf!important;color:#80551a!important}
+#attendanceView .bg-slate-100{background:#e7eff5!important;color:#536c80!important}
+#attendanceView .rounded-lg{border:1px solid rgba(115,159,187,.24)!important}
+#monthlyScheduleTable th{background:#dceefa!important;color:#234c68!important}
+#monthlyScheduleTable td{background:rgba(255,255,255,.62)!important;color:#34556f!important;border-color:#c8dce9!important}
+#monthlyScheduleTable tbody tr:hover td{background:#e7f5ff!important}
+#statusModal,#whatsAppNoticeModal,#employeeModal,#editModal,#scheduleImportModal,#scheduleModal,#supervisorExitModal{background:rgba(34,64,86,.32)!important;backdrop-filter:blur(13px)!important}
+#statusModal>div,#whatsAppNoticeModal>div,#employeeModal>div,#editModal>div,#scheduleImportModal>div,#scheduleModal>div,#supervisorExitModal form{
+ background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(234,246,255,.96))!important;
+ color:#24445f!important;border:1px solid rgba(116,168,201,.42)!important;box-shadow:0 22px 60px #31587533!important;
+}
+#statusModal h3,#employeeModal h3,#editModal h3,#scheduleModal h3,#scheduleImportModal h3{color:#1d405d!important}
+#statusOptions button,#editOptions button{background:rgba(224,241,252,.82)!important;color:#31556f!important;border-color:#b5d2e4!important}
+#toast{background:rgba(255,255,255,.94)!important;color:#24445f!important;border:1px solid #b4d1e2!important;box-shadow:0 10px 30px #31587524!important}
+.xmas-greeting{
+ background:linear-gradient(105deg,rgba(220,245,255,.88),rgba(255,255,255,.9),rgba(255,231,239,.78))!important;
+ color:#285572!important;border:1px solid rgba(137,184,211,.44)!important;
+ box-shadow:0 10px 26px rgba(69,116,145,.10),inset 0 1px #fff!important;
+}
+.xmas-greeting .lights{color:#4d9bc7!important;text-shadow:0 0 9px #b9e9ff!important}
+#xmasLights i{box-shadow:0 0 9px currentColor,0 0 17px currentColor!important;opacity:.88}
+#xmasSnowfall span{color:#fff!important;text-shadow:0 1px 5px #85b9d8!important;opacity:.8}
+.xmas-side-sparkle{color:#6faed0!important;text-shadow:0 0 12px #c4ecff!important}
+button{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+button:not(:disabled):active{transform:scale(.98)}
+@media(max-width:640px){
+ main{padding-left:10px!important;padding-right:10px!important}
+ main>.card,.card{border-radius:20px!important}
+ #mainNav{gap:5px!important;padding:6px!important}
+ #mainNav button{font-size:12px!important;min-height:44px!important;padding:9px 3px!important}
+ #employeeList>.card{padding:11px!important}
+ #employeeList .daycell{min-height:47px!important;padding:7px 1px!important;font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}#xmasSnowfall{display:none!important}}
+</style>
+
 </body></html>

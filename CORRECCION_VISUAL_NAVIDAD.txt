@@ -1,0 +1,10 @@
+CORRECCIÓN VISUAL LIQUID GLASS NAVIDEÑA
+- Corregido contraste de pestañas inactivas (ya no quedan gris/blanco).
+- Panel de pruebas de notificaciones convertido a cristal azul oscuro.
+- Panel de avisos e información convertido a cristal oscuro legible.
+- Corregidos botones de periodo semanal/mensual que parecían blancos.
+- Mejorada legibilidad de leyenda, etiquetas y tabla mensual.
+- Mantenidos los colores de estado de asistencia.
+- Caché PWA incrementada a v4 para solicitar los archivos actualizados.
+
+IMPORTANTE: subir el contenido completo de esta carpeta al repositorio GitHub Pages y recargar con Ctrl+F5. La caché del navegador puede mostrar el diseño anterior hasta actualizarse.

@@ -1,0 +1,9 @@
+TEMA LIQUID GLASS CLARO - INVIERNO NAVIDEÑO
+- Paleta clara azul hielo, blanco perla y detalles lavanda/rosa suave.
+- Tarjetas de cristal translúcido, con bordes suaves y sombras delicadas.
+- Navegación azul claro con pestaña activa azul brillante.
+- Formularios, paneles de notificaciones, modales y tabla con contraste legible.
+- Se conservan colores suaves diferenciados para estados de asistencia.
+- Animaciones navideñas de luces y nieve conservadas.
+- Caché PWA actualizada a lightglass-xmas-v5.
+Despliegue: reemplazar los archivos del repositorio con el contenido de esta carpeta y recargar con Ctrl+F5.

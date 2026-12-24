@@ -1,4 +1,4 @@
-const CACHE_NAME = 'control-asistencia-minsales-liquid-xmas-v3';
+const CACHE_NAME = 'control-asistencia-lightglass-xmas-v5';
 const APP_SHELL = [
   './',
   './index.html',
